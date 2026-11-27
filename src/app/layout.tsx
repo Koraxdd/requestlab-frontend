@@ -8,7 +8,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-    title: "Request Lab",
+    title: "RequestLab",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

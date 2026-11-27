@@ -1,4 +1,6 @@
+import LoginForm from "@/components/forms/LoginForm"
 import { Globe } from "lucide-react"
+import Link from "next/link"
 
 export default function LoginPage() {
     return (
@@ -16,6 +18,16 @@ export default function LoginPage() {
             </h1>
             <p className="mt-3 text-center text-sm text-[#9da6b7]">
                 Your APIs. A little more organised.
+            </p>
+            <LoginForm />
+            <p className="mt-6 text-center text-sm text-[#9da6b7]">
+                New to RequestLab?
+                <Link
+                    href="/register"
+                    className="ml-1 text-[#91acff] hover:opacity-80 transition-opacity"
+                >
+                    Create an account
+                </Link>
             </p>
         </div>
     )
