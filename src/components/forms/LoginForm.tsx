@@ -3,7 +3,7 @@
 import { useForm } from "react-hook-form"
 import { FieldGroup } from "../ui/field"
 import FormField from "./form-fields/FormField"
-import { LoginInput, LoginSchema } from "@/schemas/login.schema"
+import { type LoginInput, LoginSchema } from "@/schemas/login.schema"
 import { zodResolver } from "@hookform/resolvers/zod"
 import FormPasswordField from "./form-fields/FormPasswordField"
 import { Button } from "../ui/button"
@@ -39,10 +39,10 @@ export default function LoginForm() {
                     placeholder="At least 8 characters"
                     control={form.control}
                 />
-                <Button type="submit" size="lg">
-                    Sign in
-                </Button>
             </FieldGroup>
+            <Button type="submit" size="lg" className="w-full mt-5">
+                Sign in
+            </Button>
         </form>
     )
 }

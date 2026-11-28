@@ -1,0 +1,56 @@
+"use client"
+
+import { type RegisterInput, RegisterSchema } from "@/schemas/register.schema"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import { FieldGroup } from "../ui/field"
+import FormField from "./form-fields/FormField"
+import FormPasswordField from "./form-fields/FormPasswordField"
+import { Button } from "../ui/button"
+
+export default function RegisterForm() {
+    const form = useForm<RegisterInput>({
+        resolver: zodResolver(RegisterSchema),
+        defaultValues: {
+            name: "",
+            email: "",
+            password: "",
+        },
+    })
+
+    const onSubmit = async (data: RegisterInput) => {}
+
+    return (
+        <form
+            noValidate
+            onSubmit={form.handleSubmit(onSubmit)}
+            className="mt-8"
+        >
+            <FieldGroup>
+                <FormField
+                    type="text"
+                    name="name"
+                    label="Name"
+                    placeholder="John Smith"
+                    control={form.control}
+                />
+                <FormField
+                    type="email"
+                    name="email"
+                    label="Email"
+                    placeholder="you@example.com"
+                    control={form.control}
+                />
+                <FormPasswordField
+                    name="password"
+                    label="Password"
+                    placeholder="At least 8 characters"
+                    control={form.control}
+                />
+            </FieldGroup>
+            <Button type="submit" size="lg" className="w-full mt-5">
+                Sign up
+            </Button>
+        </form>
+    )
+}
