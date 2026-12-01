@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
 import { Toaster } from "sonner"
+import StoreProvider from "@/providers/StoreProvider"
 
 const inter = Inter({
     subsets: ["latin"],
@@ -20,7 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             suppressHydrationWarning
         >
             <body className="min-h-screen flex flex-col bg-[#14161c]">
-                {children}
+                <StoreProvider>{children}</StoreProvider>
                 <Toaster position="top-right" richColors theme="system" />
             </body>
         </html>
