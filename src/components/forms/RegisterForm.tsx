@@ -7,8 +7,14 @@ import { FieldGroup } from "../ui/field"
 import FormField from "./form-fields/FormField"
 import FormPasswordField from "./form-fields/FormPasswordField"
 import { Button } from "../ui/button"
+import { toast } from "sonner"
+import { register } from "@/lib/api/auth"
+import { isAppError, isValidationError } from "@/lib/utils/errors"
+import { useRouter } from "next/navigation"
 
 export default function RegisterForm() {
+    const router = useRouter()
+
     const form = useForm<RegisterInput>({
         resolver: zodResolver(RegisterSchema),
         defaultValues: {
@@ -20,7 +26,30 @@ export default function RegisterForm() {
 
     const onSubmit = async (data: RegisterInput) => {
         try {
-        } catch (e) {}
+            const result = await register(data)
+
+            if (result && isAppError(result)) {
+                if (isValidationError(result)) {
+                    for (const [field, message] of Object.entries(
+                        result.errors
+                    )) {
+                        form.setError(field as keyof RegisterInput, {
+                            type: "server",
+                            message,
+                        })
+                    }
+                    return
+                }
+
+                toast.error(result.message)
+                return
+            }
+
+            toast.success("Account created! Please log in.")
+            router.push("/login")
+        } catch (e) {
+            toast.error("Failed to register. Try again.")
+        }
     }
 
     return (
