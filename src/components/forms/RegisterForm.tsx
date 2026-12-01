@@ -46,6 +46,7 @@ export default function RegisterForm() {
             }
 
             toast.success("Account created! Please log in.")
+            form.reset()
             router.push("/login")
         } catch (e) {
             toast.error("Failed to register. Try again.")
