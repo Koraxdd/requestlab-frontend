@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
+import { Toaster } from "sonner"
 
 const inter = Inter({
     subsets: ["latin"],
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
             <body className="min-h-screen flex flex-col bg-[#14161c]">
                 {children}
+                <Toaster position="top-right" richColors theme="system" />
             </body>
         </html>
     )

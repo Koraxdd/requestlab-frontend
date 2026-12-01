@@ -18,7 +18,10 @@ export default function RegisterForm() {
         },
     })
 
-    const onSubmit = async (data: RegisterInput) => {}
+    const onSubmit = async (data: RegisterInput) => {
+        try {
+        } catch (e) {}
+    }
 
     return (
         <form
