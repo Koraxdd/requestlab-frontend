@@ -3,6 +3,7 @@ import { Inter } from "next/font/google"
 import "./globals.css"
 import { Toaster } from "sonner"
 import StoreProvider from "@/providers/StoreProvider"
+import { Suspense } from "react"
 
 const inter = Inter({
     subsets: ["latin"],
@@ -21,7 +22,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             suppressHydrationWarning
         >
             <body className="min-h-screen flex flex-col bg-[#14161c]">
-                <StoreProvider>{children}</StoreProvider>
+                <Suspense fallback={null}>
+                    <StoreProvider>{children}</StoreProvider>
+                </Suspense>
                 <Toaster position="top-right" richColors theme="system" />
             </body>
         </html>

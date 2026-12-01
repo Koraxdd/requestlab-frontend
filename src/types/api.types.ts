@@ -10,3 +10,7 @@ export type ValidationErrorResponse = {
 }
 
 export type AppError = ApiErrorResponse | ValidationErrorResponse
+
+export type JwtResponse = {
+    accessToken: string
+}

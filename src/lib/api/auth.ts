@@ -1,5 +1,6 @@
+import type { LoginInput } from "@/schemas/login.schema"
 import type { RegisterInput } from "@/schemas/register.schema"
-import type { AppError } from "@/types/api.types"
+import type { AppError, JwtResponse } from "@/types/api.types"
 
 export async function register(data: RegisterInput): Promise<AppError | null> {
     const res = await fetch(
@@ -15,5 +16,19 @@ export async function register(data: RegisterInput): Promise<AppError | null> {
         return null
     }
 
-    return await res.json()
+    return res.json()
+}
+
+export async function login(data: LoginInput): Promise<AppError | JwtResponse> {
+    const res = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/v1/auth/login`,
+        {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify(data),
+        }
+    )
+
+    return res.json()
 }
