@@ -9,7 +9,7 @@ import FormPasswordField from "./form-fields/FormPasswordField"
 import { Button } from "../ui/button"
 import { toast } from "sonner"
 import { login } from "@/lib/api/auth"
-import { isAppError, isValidationError } from "@/lib/utils/errors"
+import { handleFormErrors, isAppError } from "@/lib/utils/errors"
 import { useAppDispatch } from "@/lib/stores/hooks"
 import { setAccessToken } from "@/lib/stores/authSlice"
 import { useRouter } from "next/navigation"
@@ -31,19 +31,7 @@ export default function LoginForm() {
             const result = await login(data)
 
             if (isAppError(result)) {
-                if (isValidationError(result)) {
-                    for (const [field, message] of Object.entries(
-                        result.errors
-                    )) {
-                        form.setError(field as keyof LoginInput, {
-                            type: "server",
-                            message,
-                        })
-                    }
-                    return
-                }
-
-                toast.error(result.message)
+                handleFormErrors(result, form.setError)
                 return
             }
 
