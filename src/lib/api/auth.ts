@@ -1,6 +1,7 @@
 import type { LoginInput } from "@/schemas/login.schema"
 import type { RegisterInput } from "@/schemas/register.schema"
 import type { AppError, JwtResponse } from "@/types/api.types"
+import { getCookie } from "../utils/getCookie"
 
 export async function register(data: RegisterInput): Promise<AppError | null> {
     const res = await fetch("/api/v1/auth/register", {
@@ -28,10 +29,28 @@ export async function login(data: LoginInput): Promise<AppError | JwtResponse> {
 }
 
 export async function logout(): Promise<void> {
-    await fetch("/api/v1/auth/logout", {
-        method: "POST",
-        credentials: "include",
-    })
+    try {
+        const csrfToken = await getCsrfToken()
 
-    window.location.replace("/login")
+        await fetch("/api/v1/auth/logout", {
+            method: "POST",
+            credentials: "include",
+            headers: csrfToken ? { "X-XSRF-TOKEN": csrfToken } : {},
+        })
+    } finally {
+        window.location.replace("/login")
+    }
+}
+
+export async function getCsrfToken(): Promise<string | null> {
+    let token = getCookie("XSRF-TOKEN")
+
+    if (!token) {
+        await fetch("/api/v1/auth/csrf", {
+            credentials: "include",
+        })
+        token = getCookie("XSRF-TOKEN")
+    }
+
+    return token
 }
