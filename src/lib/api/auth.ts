@@ -32,3 +32,12 @@ export async function login(data: LoginInput): Promise<AppError | JwtResponse> {
 
     return res.json()
 }
+
+export async function logout(): Promise<void> {
+    await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/auth/logout`, {
+        method: "POST",
+        credentials: "include",
+    })
+
+    window.location.replace("/login")
+}
