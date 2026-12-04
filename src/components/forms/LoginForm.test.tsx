@@ -59,5 +59,8 @@ describe("LoginForm", () => {
 
         expect(login).not.toHaveBeenCalled()
         expect(pushMock).not.toHaveBeenCalled()
+        expect(
+            screen.getByText("Please enter a valid email address")
+        ).toBeInTheDocument()
     })
 })
