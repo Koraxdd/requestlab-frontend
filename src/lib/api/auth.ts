@@ -30,12 +30,12 @@ export async function login(data: LoginInput): Promise<AppError | JwtResponse> {
 
 export async function logout(): Promise<void> {
     try {
-        const csrfToken = await getCsrfToken()
+        const token = await getCsrfToken()
 
         await fetch("/api/v1/auth/logout", {
             method: "POST",
             credentials: "include",
-            headers: csrfToken ? { "X-XSRF-TOKEN": csrfToken } : {},
+            headers: token ? { "X-XSRF-TOKEN": token } : {},
         })
     } finally {
         window.location.replace("/login")
