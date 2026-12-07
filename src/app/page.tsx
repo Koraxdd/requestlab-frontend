@@ -1,9 +1,10 @@
-import LogoutButton from "@/components/LogoutButton"
+import Sidebar from "@/components/layout/Sidebar"
+import LogoutButton from "@/components/ui/LogoutButton"
 
 export default function DashboardPage() {
     return (
         <div>
-            <LogoutButton />
+            <Sidebar />
         </div>
     )
 }

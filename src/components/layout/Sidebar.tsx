@@ -1,0 +1,31 @@
+import { ChevronDown, Globe } from "lucide-react"
+import LogoutButton from "../ui/LogoutButton"
+
+export default function Sidebar() {
+    return (
+        <aside className="w-65 shrink-0 flex flex-col border-r border-[#2a2d36] bg-[#1b1e25] h-screen">
+            <div className="flex items-center h-18 shrink-0 gap-2.5 px-5">
+                <span className="bg-[#6487f4] size-8 rounded-lg text-white flex items-center justify-center">
+                    <Globe className="size-5" />
+                </span>
+                <span className="text-xl font-semibold tracking-[-0.5px] text-[#f1f3f8]">
+                    Request Lab
+                    <span className="text-[#7193ff]">.</span>
+                </span>
+                <span className="ml-auto rounded border border-[#39404e] px-1.5 py-0.5 text-[10px] tracking-wide text-[#a4adbc]">
+                    BETA
+                </span>
+            </div>
+            <button className="cursor-pointer mx-3 mb-5 px-3 min-h-12 flex items-center gap-3 rounded-md border border-[#343844] bg-[#23262e] text-sm">
+                <span className="flex items-center justify-center size-7 rounded bg-[#333b51] text-xs font-semibold text-[#b2c5ff]">
+                    AA
+                </span>
+                <span className="text-label">Personal workspace</span>
+                <ChevronDown className="text-[#8b95a7] ml-auto size-3.5" />
+            </button>
+            <div className="px-3 pb-3 shrink-0 mt-auto">
+                <LogoutButton />
+            </div>
+        </aside>
+    )
+}
