@@ -3,7 +3,7 @@ import LogoutButton from "../ui/LogoutButton"
 
 export default function Sidebar() {
     return (
-        <aside className="w-65 shrink-0 flex flex-col border-r border-[#2a2d36] bg-[#1b1e25] h-screen">
+        <aside className="w-65 shrink-0 flex flex-col border-r border-[#2a2d36] bg-[#1b1e25]">
             <div className="flex items-center h-18 shrink-0 gap-2.5 px-5">
                 <span className="bg-[#6487f4] size-8 rounded-lg text-white flex items-center justify-center">
                     <Globe className="size-5" />

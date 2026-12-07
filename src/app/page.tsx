@@ -1,10 +1,13 @@
+import Footer from "@/components/layout/Footer"
 import Sidebar from "@/components/layout/Sidebar"
-import LogoutButton from "@/components/ui/LogoutButton"
 
 export default function DashboardPage() {
     return (
-        <div>
-            <Sidebar />
+        <div className="h-dvh flex flex-col">
+            <div className="flex flex-1">
+                <Sidebar />
+            </div>
+            <Footer />
         </div>
     )
 }
