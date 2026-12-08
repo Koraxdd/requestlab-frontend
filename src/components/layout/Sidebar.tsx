@@ -1,5 +1,6 @@
-import { ChevronDown, Globe } from "lucide-react"
+import { ChevronDown, Clock, Folder, Globe } from "lucide-react"
 import LogoutButton from "../ui/LogoutButton"
+import Link from "next/link"
 
 export default function Sidebar() {
     return (
@@ -23,6 +24,22 @@ export default function Sidebar() {
                 <span className="text-label">Personal workspace</span>
                 <ChevronDown className="text-[#8b95a7] ml-auto size-3.5" />
             </button>
+            <div className="flex gap-1 px-3">
+                <Link
+                    href="/"
+                    className="min-h-11 flex items-center justify-center gap-2 flex-1 rounded-md px-3 text-sm transition-colors hover:bg-white/5 bg-[#2b3040] text-[#b3c6ff]"
+                >
+                    <Folder className="size-4" />
+                    Collections
+                </Link>
+                <Link
+                    href="/history"
+                    className="min-h-11 flex items-center justify-center gap-2 flex-1 rounded-md px-3 text-sm transition-colors hover:bg-white/5 text-[#a4adbd]"
+                >
+                    <Clock className="size-4" />
+                    History
+                </Link>
+            </div>
             <div className="px-3 pb-3 shrink-0 mt-auto">
                 <LogoutButton />
             </div>
