@@ -7,6 +7,7 @@ import {
     SelectItem,
     SelectTrigger,
 } from "@/components/ui/select"
+import type { RequestMethod } from "@/schemas/execute.schema"
 import { ArrowRight, Lock } from "lucide-react"
 import { useState } from "react"
 
@@ -17,8 +18,6 @@ const METHODS = [
     { title: "PATCH", color: "text-purple-400" },
     { title: "DELETE", color: "text-rose-400" },
 ] as const
-
-type RequestMethod = (typeof METHODS)[number]["title"]
 
 export default function RequestUrlBar() {
     const [method, setMethod] = useState<RequestMethod>("GET")
