@@ -9,9 +9,11 @@ import {
 } from "@/components/ui/select"
 import { execute } from "@/lib/api/execute"
 import { useApiFetch } from "@/lib/api/useApiFetch"
-import type { RequestMethod } from "@/schemas/execute.schema"
+import { isAppError, isValidationError } from "@/lib/utils/errors"
+import type { ExecuteRequest, RequestMethod } from "@/schemas/execute.schema"
 import { ArrowRight, Lock } from "lucide-react"
 import { useState } from "react"
+import { toast } from "sonner"
 
 const METHODS = [
     { title: "GET", color: "text-emerald-400" },
@@ -25,7 +27,19 @@ export default function RequestUrlBar() {
     const apiFetch = useApiFetch()
     const [method, setMethod] = useState<RequestMethod>("GET")
     const [url, setUrl] = useState<string>("")
+    const [isSending, setIsSending] = useState<boolean>(false)
     const currentMethod = METHODS.find(({ title }) => method === title)
+
+    const onSend = async (request: ExecuteRequest) => {
+        setIsSending(true)
+        try {
+            await execute(apiFetch, request)
+        } catch (e) {
+            toast.error("Failed to send request. Try again.")
+        } finally {
+            setIsSending(false)
+        }
+    }
 
     return (
         <div className="flex h-12 gap-2">
@@ -66,10 +80,11 @@ export default function RequestUrlBar() {
                 </div>
             </div>
             <Button
-                onClick={() => execute(apiFetch, { method, url })}
-                className="w-25 shrink-0 gap-3 h-full"
+                onClick={() => onSend({ method, url })}
+                disabled={isSending}
+                className="w-25 shrink-0 gap-3 h-full disabled:opacity-60"
             >
-                Send
+                {isSending ? "Sending" : "Send"}
                 <ArrowRight />
             </Button>
         </div>
