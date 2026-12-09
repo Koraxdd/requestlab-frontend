@@ -14,3 +14,10 @@ export type AppError = ApiErrorResponse | ValidationErrorResponse
 export type JwtResponse = {
     accessToken: string
 }
+
+export type ExecuteResponse = {
+    status: number
+    headers: Record<string, string[]>
+    body: string
+    durationMs: number
+}
