@@ -4,6 +4,8 @@ import { isAppError } from "../utils/errors"
 import { setAccessToken } from "../stores/authSlice"
 import { useCallback } from "react"
 
+export type ApiFetch = (url: string, options?: RequestInit) => Promise<Response>
+
 export function useApiFetch() {
     const dispatch = useAppDispatch()
     const accessToken = useAppSelector((state) => state.auth.accessToken)

@@ -7,6 +7,8 @@ import {
     SelectItem,
     SelectTrigger,
 } from "@/components/ui/select"
+import { execute } from "@/lib/api/execute"
+import { useApiFetch } from "@/lib/api/useApiFetch"
 import type { RequestMethod } from "@/schemas/execute.schema"
 import { ArrowRight, Lock } from "lucide-react"
 import { useState } from "react"
@@ -20,6 +22,7 @@ const METHODS = [
 ] as const
 
 export default function RequestUrlBar() {
+    const apiFetch = useApiFetch()
     const [method, setMethod] = useState<RequestMethod>("GET")
     const [url, setUrl] = useState<string>("")
     const currentMethod = METHODS.find(({ title }) => method === title)
@@ -62,7 +65,10 @@ export default function RequestUrlBar() {
                     <Lock className="size-3.5 text-[#8b95a8]" />
                 </div>
             </div>
-            <Button className="w-25 shrink-0 gap-3 h-full">
+            <Button
+                onClick={() => execute(apiFetch, { method, url })}
+                className="w-25 shrink-0 gap-3 h-full"
+            >
                 Send
                 <ArrowRight />
             </Button>
