@@ -9,10 +9,12 @@ import {
 } from "@/components/ui/select"
 import { execute } from "@/lib/api/execute"
 import { useApiFetch } from "@/lib/api/useApiFetch"
+import { isAppError } from "@/lib/utils/errors"
 import {
     executeRequestSchema,
     type RequestMethod,
 } from "@/schemas/execute.schema"
+import { ExecuteResponse } from "@/types/api.types"
 import { cn } from "cn"
 import { ArrowRight, Lock } from "lucide-react"
 import { useState } from "react"
@@ -26,7 +28,11 @@ const METHODS = [
     { title: "DELETE", color: "text-rose-400" },
 ] as const
 
-export default function RequestUrlBar() {
+type RequestUrlBarProps = {
+    setResponse: (response: ExecuteResponse) => void
+}
+
+export default function RequestUrlBar({ setResponse }: RequestUrlBarProps) {
     const apiFetch = useApiFetch()
     const [method, setMethod] = useState<RequestMethod>("GET")
     const [url, setUrl] = useState<string>("")
@@ -51,7 +57,12 @@ export default function RequestUrlBar() {
         setIsSending(true)
 
         try {
-            await execute(apiFetch, parsed.data)
+            const result = await execute(apiFetch, parsed.data)
+            if (isAppError(result)) {
+                toast.error(result.message)
+                return
+            }
+            setResponse(result)
         } catch (e) {
             toast.error("Failed to send request. Try again.")
         } finally {
