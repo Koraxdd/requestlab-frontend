@@ -1,22 +1,16 @@
 export default function BodyTab({ body }: { body: string }) {
-    const parsed = JSON.parse(body)
+    const lines = JSON.stringify(JSON.parse(body), null, 2).split("\n")
 
     return (
         <div className="overflow-auto py-4 text-[13px] leading-6.25">
-            {Object.entries(parsed).map(([key, val], index) => {
-                const isLast = index === Object.entries(parsed).length - 1
-
+            {lines.map((line, index) => {
                 return (
-                    <div key={key} className="flex min-w-max">
+                    <div key={index} className="flex min-w-max">
+                        <span className="w-14 shrink-0 select-none pr-5 text-right text-[#687181]">
+                            {index + 1}
+                        </span>
                         <pre className="pr-8">
-                            <span className="text-[#aebfdf]">"{key}"</span>
-                            <span className="text-[#b9a0e6]">: </span>
-                            <span className="text-[#a3cf9a]">
-                                "{String(val)}"
-                            </span>
-                            {!isLast && (
-                                <span className="text-[#b9a0e6]">,</span>
-                            )}
+                            <span className="text-[#aebfdf]">{line}</span>
                         </pre>
                     </div>
                 )
