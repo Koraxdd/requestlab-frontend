@@ -4,7 +4,8 @@ import { cn } from "cn"
 import { ArrowRight } from "lucide-react"
 import { useState } from "react"
 
-type ResponseTab = "body" | "headers" | "cookies"
+const RESPONSE_TABS = ["body", "headers", "cookies"] as const
+type ResponseTab = (typeof RESPONSE_TABS)[number]
 
 export default function ResponseBox() {
     const [tab, setTab] = useState<ResponseTab>("body")
@@ -16,39 +17,20 @@ export default function ResponseBox() {
             </h2>
             <div className="flex min-h-11 items-center border-b border-[#30343f] px-4 lg:px-6">
                 <div className="flex gap-6">
-                    <button
-                        onClick={() => setTab("body")}
-                        className={cn(
-                            "h-11 border-b-2 text-sm cursor-pointer transition-opacity hover:opacity-80",
-                            tab === "body"
-                                ? "border-[#7c99ff] text-[#afc3ff]"
-                                : "border-transparent text-[#9ca8bb]"
-                        )}
-                    >
-                        Body
-                    </button>
-                    <button
-                        onClick={() => setTab("headers")}
-                        className={cn(
-                            "h-11 border-b-2 text-sm cursor-pointer transition-opacity hover:opacity-80",
-                            tab === "headers"
-                                ? "border-[#7c99ff] text-[#afc3ff]"
-                                : "border-transparent text-[#9ca8bb]"
-                        )}
-                    >
-                        Headers
-                    </button>
-                    <button
-                        onClick={() => setTab("cookies")}
-                        className={cn(
-                            "h-11 border-b-2 text-sm cursor-pointer transition-opacity hover:opacity-80",
-                            tab === "cookies"
-                                ? "border-[#7c99ff] text-[#afc3ff]"
-                                : "border-transparent text-[#9ca8bb]"
-                        )}
-                    >
-                        Cookies
-                    </button>
+                    {RESPONSE_TABS.map((t) => (
+                        <button
+                            key={t}
+                            onClick={() => setTab(t)}
+                            className={cn(
+                                "h-11 border-b-2 text-sm cursor-pointer transition-opacity hover:opacity-80 capitalize",
+                                t === tab
+                                    ? "border-[#7c99ff] text-[#afc3ff]"
+                                    : "border-transparent text-[#9ca8bb]"
+                            )}
+                        >
+                            {t}
+                        </button>
+                    ))}
                 </div>
                 <div className="flex items-center ml-auto">
                     <span className="rounded bg-[#2b303b] px-2 py-1 text-[10px] text-[#b2c5fa]">
