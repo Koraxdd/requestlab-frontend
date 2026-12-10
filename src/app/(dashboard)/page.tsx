@@ -1,7 +1,7 @@
 "use client"
 
 import RequestUrlBar from "@/components/features/requests/RequestUrlBar"
-import ResponseBox from "@/components/features/requests/ResponseBox"
+import ResponsePanel from "@/components/features/requests/ResponsePanel"
 import type { ExecuteResponse } from "@/types/api.types"
 import { useState } from "react"
 
@@ -19,7 +19,7 @@ export default function DashboardPage() {
                 <div className="h-0.5 w-7 rounded bg-[#434a58]" />
             </div>
             <section className="flex min-h-90 flex-1 flex-col">
-                <ResponseBox response={response} />
+                <ResponsePanel response={response} />
             </section>
         </div>
     )
