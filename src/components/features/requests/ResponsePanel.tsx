@@ -4,15 +4,18 @@ import type { ExecuteResponse } from "@/types/api.types"
 import { cn } from "cn"
 import { ArrowRight } from "lucide-react"
 import { useState } from "react"
+import BodyTab from "./BodyTab"
+import HeadersTab from "./HeadersTab"
 
 const RESPONSE_TABS = ["body", "headers", "cookies"] as const
 
 type ResponseTab = (typeof RESPONSE_TABS)[number]
-type ResponsePanelProps = {
-    response?: ExecuteResponse
-}
 
-export default function ResponsePanel({ response }: ResponsePanelProps) {
+export default function ResponsePanel({
+    response,
+}: {
+    response?: ExecuteResponse
+}) {
     const [tab, setTab] = useState<ResponseTab>("body")
 
     return (
@@ -45,32 +48,13 @@ export default function ResponsePanel({ response }: ResponsePanelProps) {
             </div>
             <div className="min-h-0 flex-1 bg-[#171a20]">
                 {response ? (
-                    tab === "headers" && (
-                        <div className="px-6 py-4">
-                            {Object.entries(response.headers).map(
-                                ([header, values]) => (
-                                    <div
-                                        key={header}
-                                        className="flex gap-10 border-b border-[#2c333f] py-3 text-sm"
-                                    >
-                                        <span className="w-60 shrink-0 text-[#a9bde1]">
-                                            {header}
-                                        </span>
-                                        <div className="flex flex-col gap-4">
-                                            {values.map((value, index) => (
-                                                <span
-                                                    key={index}
-                                                    className="text-[#abcba0] break-all"
-                                                >
-                                                    {value}
-                                                </span>
-                                            ))}
-                                        </div>
-                                    </div>
-                                )
-                            )}
-                        </div>
-                    )
+                    <>
+                        {tab === "body" && <BodyTab body={response.body} />}
+
+                        {tab === "headers" && (
+                            <HeadersTab headers={response.headers} />
+                        )}
+                    </>
                 ) : (
                     <div className="flex h-full min-h-64 flex-col items-center justify-center text-[#8e9bb0]">
                         <div className="mb-4 rounded-xl border border-[#343e51] p-4 text-[#93b0ff]">
