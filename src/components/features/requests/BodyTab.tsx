@@ -4,7 +4,7 @@ export default function BodyTab({ body }: { body: string }) {
     const lines = JSON.stringify(JSON.parse(body), null, 2).split("\n")
 
     return (
-        <div className="overflow-auto py-4 text-[13px] leading-6.25">
+        <div className="overflow-auto py-4 text-sm leading-6.25">
             {lines.map((line, index) => {
                 return (
                     <div key={index} className="flex min-w-max">
