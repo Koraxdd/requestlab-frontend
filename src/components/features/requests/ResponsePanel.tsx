@@ -7,6 +7,7 @@ import { useState } from "react"
 import BodyTab from "./BodyTab"
 import HeadersTab from "./HeadersTab"
 import CopyResponseButton from "./CopyResponseButton"
+import DownloadResponseButton from "./DownloadResponseButton"
 
 const RESPONSE_TABS = ["body", "headers", "cookies"] as const
 
@@ -67,6 +68,7 @@ export default function ResponsePanel({
                         JSON
                     </span>
                     <CopyResponseButton text={response?.body} />
+                    <DownloadResponseButton text={response?.body} />
                 </div>
             </div>
             <div className="flex-1 bg-[#171a20]">
