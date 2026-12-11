@@ -20,9 +20,25 @@ export default function ResponsePanel({
 
     return (
         <>
-            <h2 className="text-sm font-semibold text-[#e0e5ef] px-4 lg:px-6 min-h-15 flex items-center">
-                Response
-            </h2>
+            <div className="flex flex-wrap items-center justify-between min-h-15 gap-2 px-4 lg:px-6">
+                <h2 className="text-sm font-semibold text-[#e0e5ef]">
+                    Response
+                </h2>
+                {response && (
+                    <div className="flex flex-wrap items-center gap-3 text-xs">
+                        <div className="flex items-center gap-1.5 rounded px-2 py-1 bg-[#19332a] text-[#6fd7a3]">
+                            <div className="size-1.5 rounded-full bg-[#6fd7a3]" />
+                            <span>{response.status}</span>
+                        </div>
+                        <span className="text-[#8e9aae]">
+                            Time:{" "}
+                            <span className="text-[#b8c2d3]">
+                                {response.durationMs} ms
+                            </span>
+                        </span>
+                    </div>
+                )}
+            </div>
             <div className="flex min-h-11 items-center border-b border-[#30343f] px-4 lg:px-6">
                 <div className="flex gap-6">
                     {RESPONSE_TABS.map((t) => (
