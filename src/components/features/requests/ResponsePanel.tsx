@@ -46,7 +46,7 @@ export default function ResponsePanel({
                     </span>
                 </div>
             </div>
-            <div className="min-h-0 flex-1 bg-[#171a20]">
+            <div className="flex-1 bg-[#171a20]">
                 {response ? (
                     <>
                         {tab === "body" && <BodyTab body={response.body} />}
