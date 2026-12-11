@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react"
 import { useState } from "react"
 import BodyTab from "./BodyTab"
 import HeadersTab from "./HeadersTab"
+import CopyResponseButton from "./CopyResponseButton"
 
 const RESPONSE_TABS = ["body", "headers", "cookies"] as const
 
@@ -61,10 +62,11 @@ export default function ResponsePanel({
                         </button>
                     ))}
                 </div>
-                <div className="flex items-center ml-auto">
+                <div className="flex items-center ml-auto gap-3">
                     <span className="rounded bg-[#2b303b] px-2 py-1 text-[10px] text-[#b2c5fa]">
                         JSON
                     </span>
+                    <CopyResponseButton text={response?.body} />
                 </div>
             </div>
             <div className="flex-1 bg-[#171a20]">
