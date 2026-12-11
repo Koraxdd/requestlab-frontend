@@ -37,6 +37,11 @@ export default function ResponsePanel({
                             )}
                         >
                             {t}
+                            {t === "headers" && response && (
+                                <span className="ml-1.5 text-xs text-[#818fa6]">
+                                    {Object.keys(response.headers).length}
+                                </span>
+                            )}
                         </button>
                     ))}
                 </div>
