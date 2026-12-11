@@ -5,12 +5,14 @@ import type { ReactNode } from "react"
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
     return (
-        <div className="h-dvh flex flex-col">
-            <div className="flex flex-1">
+        <div className="h-dvh flex flex-col overflow-hidden">
+            <div className="flex flex-1 min-h-0">
                 <Sidebar />
-                <main className="flex flex-col min-w-0 flex-1">
+                <main className="flex flex-col min-w-0 flex-1 min-h-0">
                     <Header />
-                    {children}
+                    <div className="flex-1 min-h-0 overflow-y-auto">
+                        {children}
+                    </div>
                 </main>
             </div>
             <Footer />
