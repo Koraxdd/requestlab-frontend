@@ -1,7 +1,7 @@
 "use client"
 
-import RequestUrlBar from "@/components/features/requests/RequestUrlBar"
-import ResponsePanel from "@/components/features/requests/ResponsePanel"
+import RequestPanel from "@/components/features/requests/RequestPanel"
+import ResponsePanel from "@/components/features/response/ResponsePanel"
 import type { ExecuteResponse } from "@/types/api.types"
 import { useState } from "react"
 
@@ -13,7 +13,7 @@ export default function DashboardPage() {
     return (
         <div className="flex h-full flex-col">
             <section className="shrink-0 px-4 pt-5 lg:px-6">
-                <RequestUrlBar setResponse={setResponse} />
+                <RequestPanel setResponse={setResponse} />
             </section>
             <div className="mt-4 flex h-3 shrink-0 items-center justify-center border-y border-[#2c303a] bg-[#191c22]">
                 <div className="h-0.5 w-7 rounded bg-[#434a58]" />
