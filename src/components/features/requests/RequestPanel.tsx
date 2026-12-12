@@ -4,6 +4,7 @@ import { useState } from "react"
 import RequestUrlBar from "./RequestUrlBar"
 import { cn } from "cn"
 import type { ExecuteResponse } from "@/types/api.types"
+import BodyRequestTab from "./BodyRequestTab"
 
 const REQUEST_TABS = ["params", "headers", "body"] as const
 
@@ -15,10 +16,11 @@ export default function RequestPanel({
     setResponse: (response: ExecuteResponse) => void
 }) {
     const [tab, setTab] = useState<RequestTab>("params")
+    const [body, setBody] = useState<string>("")
 
     return (
         <>
-            <RequestUrlBar setResponse={setResponse} />
+            <RequestUrlBar setResponse={setResponse} body={body} />
             <div className="mt-4 flex items-center gap-6 border-b border-[#30343e]">
                 {REQUEST_TABS.map((t) => (
                     <button
@@ -34,6 +36,11 @@ export default function RequestPanel({
                         {t}
                     </button>
                 ))}
+            </div>
+            <div className="min-h-52.5 py-4">
+                {tab === "body" && (
+                    <BodyRequestTab body={body} setBody={setBody} />
+                )}
             </div>
         </>
     )

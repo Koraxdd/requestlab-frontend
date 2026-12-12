@@ -14,7 +14,7 @@ import {
     executeRequestSchema,
     type RequestMethod,
 } from "@/schemas/execute.schema"
-import { ExecuteResponse } from "@/types/api.types"
+import type { ExecuteResponse } from "@/types/api.types"
 import { cn } from "cn"
 import { ArrowRight, Lock } from "lucide-react"
 import { useState } from "react"
@@ -29,10 +29,14 @@ const METHODS = [
 ] as const
 
 type RequestUrlBarProps = {
+    body: string
     setResponse: (response: ExecuteResponse) => void
 }
 
-export default function RequestUrlBar({ setResponse }: RequestUrlBarProps) {
+export default function RequestUrlBar({
+    body,
+    setResponse,
+}: RequestUrlBarProps) {
     const apiFetch = useApiFetch()
     const [method, setMethod] = useState<RequestMethod>("GET")
     const [url, setUrl] = useState<string>("")
@@ -41,7 +45,11 @@ export default function RequestUrlBar({ setResponse }: RequestUrlBarProps) {
     const currentMethod = METHODS.find(({ title }) => method === title)
 
     const onSend = async () => {
-        const parsed = executeRequestSchema.safeParse({ method, url })
+        const parsed = executeRequestSchema.safeParse({
+            method,
+            url,
+            body: body || undefined,
+        })
         if (!parsed.success) {
             const fieldErrors: Record<string, string> = {}
             for (const issue of parsed.error.issues) {
