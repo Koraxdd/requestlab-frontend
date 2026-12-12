@@ -1,5 +1,5 @@
 import type { ExecuteRequest } from "@/schemas/execute.schema"
-import { AppError, ExecuteResponse } from "@/types/api.types"
+import type { AppError, ExecuteResponse } from "@/types/api.types"
 import type { ApiFetch } from "./useApiFetch"
 
 export async function execute(
