@@ -15,7 +15,7 @@ export default function DashboardPage() {
             <section className="shrink-0 px-4 pt-5 lg:px-6">
                 <RequestPanel setResponse={setResponse} />
             </section>
-            <div className="mt-4 flex h-3 shrink-0 items-center justify-center border-y border-[#2c303a] bg-[#191c22]">
+            <div className="flex h-3 shrink-0 items-center justify-center border-y border-[#2c303a] bg-[#191c22]">
                 <div className="h-0.5 w-7 rounded bg-[#434a58]" />
             </div>
             <section className="flex min-h-0 flex-1 flex-col">
