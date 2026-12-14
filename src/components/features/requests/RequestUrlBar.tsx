@@ -10,6 +10,7 @@ import {
 import { execute } from "@/lib/api/execute"
 import { useApiFetch } from "@/lib/api/useApiFetch"
 import { isAppError } from "@/lib/utils/errors"
+import { rowsToHeaders } from "@/lib/utils/rowsToHeaders"
 import {
     executeRequestSchema,
     type RequestMethod,
@@ -19,6 +20,7 @@ import { cn } from "cn"
 import { ArrowRight, Lock } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
+import type { HeaderRow } from "./RequestPanel"
 
 const METHODS = [
     { title: "GET", color: "text-emerald-400" },
@@ -30,13 +32,13 @@ const METHODS = [
 
 type RequestUrlBarProps = {
     body: string
-    headers: Record<string, string[]>
+    rows: HeaderRow[]
     setResponse: (response: ExecuteResponse) => void
 }
 
 export default function RequestUrlBar({
     body,
-    headers,
+    rows,
     setResponse,
 }: RequestUrlBarProps) {
     const apiFetch = useApiFetch()
@@ -47,6 +49,8 @@ export default function RequestUrlBar({
     const currentMethod = METHODS.find(({ title }) => method === title)
 
     const onSend = async () => {
+        const headers = rowsToHeaders(rows)
+
         const parsed = executeRequestSchema.safeParse({
             method,
             url,

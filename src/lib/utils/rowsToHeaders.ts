@@ -1,4 +1,4 @@
-import type { HeaderRow } from "@/components/features/requests/HeadersRequestTab"
+import type { HeaderRow } from "@/components/features/requests/RequestPanel"
 
 export function rowsToHeaders(rows: HeaderRow[]): Record<string, string[]> {
     const headers: Record<string, string[]> = {}
