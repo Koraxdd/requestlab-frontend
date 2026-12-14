@@ -20,7 +20,7 @@ import { cn } from "cn"
 import { ArrowRight, Lock } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
-import type { HeaderRow } from "./RequestPanel"
+import type { KeyValueRow } from "./RequestPanel"
 
 const METHODS = [
     { title: "GET", color: "text-emerald-400" },
@@ -32,13 +32,13 @@ const METHODS = [
 
 type RequestUrlBarProps = {
     body: string
-    rows: HeaderRow[]
+    headerRows: KeyValueRow[]
     setResponse: (response: ExecuteResponse) => void
 }
 
 export default function RequestUrlBar({
     body,
-    rows,
+    headerRows,
     setResponse,
 }: RequestUrlBarProps) {
     const apiFetch = useApiFetch()
@@ -52,7 +52,7 @@ export default function RequestUrlBar({
         const parsed = executeRequestSchema.safeParse({
             method,
             url,
-            headers: rowsToHeaders(rows),
+            headers: rowsToHeaders(headerRows),
             body: body || undefined,
         })
 

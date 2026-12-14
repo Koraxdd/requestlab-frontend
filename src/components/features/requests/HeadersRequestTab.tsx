@@ -2,20 +2,20 @@
 
 import { X } from "lucide-react"
 import { type Dispatch, type SetStateAction } from "react"
-import type { HeaderRow } from "./RequestPanel"
+import type { KeyValueRow } from "./RequestPanel"
 
 const HEADINGS = ["key", "value"] as const
 
 type HeadersRequestTabProps = {
-    rows: HeaderRow[]
-    setRows: Dispatch<SetStateAction<HeaderRow[]>>
+    rows: KeyValueRow[]
+    setRows: Dispatch<SetStateAction<KeyValueRow[]>>
 }
 
 export default function HeadersRequestTab({
     rows,
     setRows,
 }: HeadersRequestTabProps) {
-    const updateRow = (id: string, changes: Partial<HeaderRow>) => {
+    const updateRow = (id: string, changes: Partial<KeyValueRow>) => {
         setRows((prev) =>
             prev.map((row) => (row.id === id ? { ...row, ...changes } : row))
         )

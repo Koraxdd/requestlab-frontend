@@ -6,12 +6,13 @@ import { cn } from "cn"
 import type { ExecuteResponse } from "@/types/api.types"
 import BodyRequestTab from "./BodyRequestTab"
 import HeadersRequestTab from "./HeadersRequestTab"
+import ParamsRequestTab from "./ParamsRequestTab"
 
 const REQUEST_TABS = ["params", "headers", "body"] as const
 
 type RequestTab = (typeof REQUEST_TABS)[number]
 
-export type HeaderRow = {
+export type KeyValueRow = {
     id: string
     key: string
     value: string
@@ -23,22 +24,27 @@ export default function RequestPanel({
 }: {
     setResponse: (response: ExecuteResponse) => void
 }) {
+    const emptyRow = () => ({
+        id: crypto.randomUUID(),
+        key: "",
+        value: "",
+        enabled: false,
+    })
+
     const [tab, setTab] = useState<RequestTab>("params")
     const [body, setBody] = useState<string>("")
-    const [rows, setRows] = useState<HeaderRow[]>([
-        {
-            id: crypto.randomUUID(),
-            key: "",
-            value: "",
-            enabled: false,
-        },
-    ])
+    const [headerRows, setHeaderRows] = useState<KeyValueRow[]>([emptyRow()])
+    const [paramRows, setParamRows] = useState<KeyValueRow[]>([emptyRow()])
 
-    const headersCount = rows.filter((row) => row.enabled).length
+    const headersCount = headerRows.filter((row) => row.enabled).length
 
     return (
         <>
-            <RequestUrlBar setResponse={setResponse} body={body} rows={rows} />
+            <RequestUrlBar
+                setResponse={setResponse}
+                body={body}
+                headerRows={headerRows}
+            />
             <div className="mt-4 flex items-center gap-6 border-b border-[#30343e]">
                 {REQUEST_TABS.map((t) => (
                     <button
@@ -68,8 +74,14 @@ export default function RequestPanel({
                 ))}
             </div>
             <div className="min-h-52.5 py-4">
+                {tab === "params" && (
+                    <ParamsRequestTab rows={paramRows} setRows={setParamRows} />
+                )}
                 {tab === "headers" && (
-                    <HeadersRequestTab rows={rows} setRows={setRows} />
+                    <HeadersRequestTab
+                        rows={headerRows}
+                        setRows={setHeaderRows}
+                    />
                 )}
                 {tab === "body" && (
                     <BodyRequestTab body={body} setBody={setBody} />
