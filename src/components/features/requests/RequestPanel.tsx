@@ -34,6 +34,8 @@ export default function RequestPanel({
         },
     ])
 
+    const headersCount = rows.filter((row) => row.enabled).length
+
     return (
         <>
             <RequestUrlBar setResponse={setResponse} body={body} rows={rows} />
@@ -43,13 +45,25 @@ export default function RequestPanel({
                         key={t}
                         onClick={() => setTab(t)}
                         className={cn(
-                            "h-11 border-b-2 text-sm cursor-pointer transition-opacity hover:opacity-80 capitalize",
+                            "h-11 border-b-2 text-sm cursor-pointer transition-opacity hover:opacity-80 capitalize flex items-center gap-2",
                             t === tab
                                 ? "border-[#7c99ff] text-[#afc3ff]"
                                 : "border-transparent text-[#9ca8bb]"
                         )}
                     >
                         {t}
+                        {t === "headers" && (
+                            <span
+                                className={cn(
+                                    "rounded px-1.5 py-0.5 text-[10px]",
+                                    t === tab
+                                        ? "bg-[#303c5c] text-[#aac0ff]"
+                                        : "bg-[#2b303a] text-[#a0abbd]"
+                                )}
+                            >
+                                {headersCount}
+                            </span>
+                        )}
                     </button>
                 ))}
             </div>

@@ -49,12 +49,10 @@ export default function RequestUrlBar({
     const currentMethod = METHODS.find(({ title }) => method === title)
 
     const onSend = async () => {
-        const headers = rowsToHeaders(rows)
-
         const parsed = executeRequestSchema.safeParse({
             method,
             url,
-            headers,
+            headers: rowsToHeaders(rows),
             body: body || undefined,
         })
 
