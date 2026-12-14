@@ -1,6 +1,32 @@
+"use client"
+
+import { useState } from "react"
+
 const HEADINGS = ["key", "value"] as const
 
+type HeaderRow = {
+    id: string
+    key: string
+    value: string
+    enabled: boolean
+}
+
 export default function HeadersRequestTab() {
+    const [rows, setRows] = useState<HeaderRow[]>([
+        {
+            id: crypto.randomUUID(),
+            key: "",
+            value: "",
+            enabled: false,
+        },
+    ])
+
+    const updateRow = (id: string, changes: Partial<HeaderRow>) => {
+        setRows((prev) =>
+            prev.map((row) => (row.id === id ? { ...row, ...changes } : row))
+        )
+    }
+
     return (
         <>
             <div className="flex items-center justify-between mb-3">
@@ -28,31 +54,45 @@ export default function HeadersRequestTab() {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td className="border-b border-[#292d36] text-center">
-                                <input
-                                    type="checkbox"
-                                    className="size-3.5 accent-[#6487f4]"
-                                />
-                            </td>
-                            {HEADINGS.map((heading) => (
-                                <td
-                                    key={heading}
-                                    className="border border-[#292d36]"
-                                >
+                        {rows.map((row, index) => (
+                            <tr key={row.id}>
+                                <td className="border-b border-[#292d36] text-center">
                                     <input
-                                        type="text"
-                                        className="h-11 w-full min-w-0 px-3 outline-none placeholder:text-[#737c8b] text-[#c9ced8]"
-                                        placeholder={
-                                            heading === "key"
-                                                ? "Add key"
-                                                : "Add value"
+                                        type="checkbox"
+                                        checked={row.enabled}
+                                        onChange={(e) =>
+                                            updateRow(row.id, {
+                                                enabled: e.target.checked,
+                                            })
                                         }
+                                        className="size-3.5 accent-[#6487f4]"
                                     />
                                 </td>
-                            ))}
-                            <td className="border-b border-[#292d36]"></td>
-                        </tr>
+                                {HEADINGS.map((heading) => (
+                                    <td
+                                        key={heading}
+                                        className="border border-[#292d36]"
+                                    >
+                                        <input
+                                            type="text"
+                                            value={row[heading]}
+                                            onChange={(e) =>
+                                                updateRow(row.id, {
+                                                    [heading]: e.target.value,
+                                                })
+                                            }
+                                            className="h-11 w-full min-w-0 px-3 outline-none placeholder:text-[#737c8b] text-[#c9ced8]"
+                                            placeholder={
+                                                heading === "key"
+                                                    ? "Add key"
+                                                    : "Add value"
+                                            }
+                                        />
+                                    </td>
+                                ))}
+                                <td className="border-b border-[#292d36]"></td>
+                            </tr>
+                        ))}
                     </tbody>
                 </table>
             </div>
