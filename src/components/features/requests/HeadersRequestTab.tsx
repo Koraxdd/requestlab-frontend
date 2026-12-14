@@ -1,5 +1,6 @@
 "use client"
 
+import { X } from "lucide-react"
 import { useState } from "react"
 
 const HEADINGS = ["key", "value"] as const
@@ -32,6 +33,10 @@ export default function HeadersRequestTab() {
             ...prev,
             { id: crypto.randomUUID(), key: "", value: "", enabled: false },
         ])
+    }
+
+    const removeRow = (id: string) => {
+        setRows((prev) => prev.filter((row) => row.id !== id))
     }
 
     return (
@@ -93,6 +98,7 @@ export default function HeadersRequestTab() {
                                             onChange={(e) => {
                                                 updateRow(row.id, {
                                                     [heading]: e.target.value,
+                                                    enabled: true,
                                                 })
 
                                                 if (
@@ -111,7 +117,16 @@ export default function HeadersRequestTab() {
                                         />
                                     </td>
                                 ))}
-                                <td className="border-b border-[#292d36]"></td>
+                                <td className="border-b border-[#292d36]">
+                                    {index !== rows.length - 1 && (
+                                        <button
+                                            onClick={() => removeRow(row.id)}
+                                            className="min-h-11 flex items-center justify-center rounded-md px-3 transition-colors hover:bg-white/5 text-[#949fb1] cursor-pointer"
+                                        >
+                                            <X className="size-3.25" />
+                                        </button>
+                                    )}
+                                </td>
                             </tr>
                         ))}
                     </tbody>
