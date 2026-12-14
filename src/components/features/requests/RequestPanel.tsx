@@ -37,6 +37,7 @@ export default function RequestPanel({
     const [paramRows, setParamRows] = useState<KeyValueRow[]>([emptyRow()])
 
     const headersCount = headerRows.filter((row) => row.enabled).length
+    const paramsCount = paramRows.filter((row) => row.enabled).length
 
     return (
         <>
@@ -58,7 +59,7 @@ export default function RequestPanel({
                         )}
                     >
                         {t}
-                        {t === "headers" && (
+                        {(t === "headers" || t === "params") && (
                             <span
                                 className={cn(
                                     "rounded px-1.5 py-0.5 text-[10px]",
@@ -67,7 +68,7 @@ export default function RequestPanel({
                                         : "bg-[#2b303a] text-[#a0abbd]"
                                 )}
                             >
-                                {headersCount}
+                                {t === "headers" ? headersCount : paramsCount}
                             </span>
                         )}
                     </button>
