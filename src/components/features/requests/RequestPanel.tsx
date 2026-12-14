@@ -5,6 +5,7 @@ import RequestUrlBar from "./RequestUrlBar"
 import { cn } from "cn"
 import type { ExecuteResponse } from "@/types/api.types"
 import BodyRequestTab from "./BodyRequestTab"
+import HeadersRequestTab from "./HeadersRequestTab"
 
 const REQUEST_TABS = ["params", "headers", "body"] as const
 
@@ -38,6 +39,7 @@ export default function RequestPanel({
                 ))}
             </div>
             <div className="min-h-52.5 py-4">
+                {tab === "headers" && <HeadersRequestTab />}
                 {tab === "body" && (
                     <BodyRequestTab body={body} setBody={setBody} />
                 )}
