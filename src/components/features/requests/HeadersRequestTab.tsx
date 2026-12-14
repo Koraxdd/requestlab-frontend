@@ -27,6 +27,13 @@ export default function HeadersRequestTab() {
         )
     }
 
+    const addRow = () => {
+        setRows((prev) => [
+            ...prev,
+            { id: crypto.randomUUID(), key: "", value: "", enabled: false },
+        ])
+    }
+
     return (
         <>
             <div className="flex items-center justify-between mb-3">
@@ -60,11 +67,18 @@ export default function HeadersRequestTab() {
                                     <input
                                         type="checkbox"
                                         checked={row.enabled}
-                                        onChange={(e) =>
+                                        onChange={(e) => {
                                             updateRow(row.id, {
                                                 enabled: e.target.checked,
                                             })
-                                        }
+
+                                            if (
+                                                e.target.checked &&
+                                                index === rows.length - 1
+                                            ) {
+                                                addRow()
+                                            }
+                                        }}
                                         className="size-3.5 accent-[#6487f4]"
                                     />
                                 </td>
@@ -76,11 +90,18 @@ export default function HeadersRequestTab() {
                                         <input
                                             type="text"
                                             value={row[heading]}
-                                            onChange={(e) =>
+                                            onChange={(e) => {
                                                 updateRow(row.id, {
                                                     [heading]: e.target.value,
                                                 })
-                                            }
+
+                                                if (
+                                                    e.target.value !== "" &&
+                                                    index === rows.length - 1
+                                                ) {
+                                                    addRow()
+                                                }
+                                            }}
                                             className="h-11 w-full min-w-0 px-3 outline-none placeholder:text-[#737c8b] text-[#c9ced8]"
                                             placeholder={
                                                 heading === "key"
