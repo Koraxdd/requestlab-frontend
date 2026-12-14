@@ -1,18 +1,23 @@
 "use client"
 
+import { rowsToHeaders } from "@/lib/utils/rowsToHeaders"
 import { X } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 const HEADINGS = ["key", "value"] as const
 
-type HeaderRow = {
+export type HeaderRow = {
     id: string
     key: string
     value: string
     enabled: boolean
 }
 
-export default function HeadersRequestTab() {
+export default function HeadersRequestTab({
+    setHeaders,
+}: {
+    setHeaders: (headers: Record<string, string[]>) => void
+}) {
     const [rows, setRows] = useState<HeaderRow[]>([
         {
             id: crypto.randomUUID(),
@@ -21,6 +26,10 @@ export default function HeadersRequestTab() {
             enabled: false,
         },
     ])
+
+    useEffect(() => {
+        setHeaders(rowsToHeaders(rows))
+    }, [rows])
 
     const updateRow = (id: string, changes: Partial<HeaderRow>) => {
         setRows((prev) =>

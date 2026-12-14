@@ -18,10 +18,15 @@ export default function RequestPanel({
 }) {
     const [tab, setTab] = useState<RequestTab>("params")
     const [body, setBody] = useState<string>("")
+    const [headers, setHeaders] = useState<Record<string, string[]>>({})
 
     return (
         <>
-            <RequestUrlBar setResponse={setResponse} body={body} />
+            <RequestUrlBar
+                setResponse={setResponse}
+                body={body}
+                headers={headers}
+            />
             <div className="mt-4 flex items-center gap-6 border-b border-[#30343e]">
                 {REQUEST_TABS.map((t) => (
                     <button
@@ -39,7 +44,9 @@ export default function RequestPanel({
                 ))}
             </div>
             <div className="min-h-52.5 py-4">
-                {tab === "headers" && <HeadersRequestTab />}
+                {tab === "headers" && (
+                    <HeadersRequestTab setHeaders={setHeaders} />
+                )}
                 {tab === "body" && (
                     <BodyRequestTab body={body} setBody={setBody} />
                 )}

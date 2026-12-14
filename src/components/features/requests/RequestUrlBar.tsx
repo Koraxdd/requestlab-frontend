@@ -30,11 +30,13 @@ const METHODS = [
 
 type RequestUrlBarProps = {
     body: string
+    headers: Record<string, string[]>
     setResponse: (response: ExecuteResponse) => void
 }
 
 export default function RequestUrlBar({
     body,
+    headers,
     setResponse,
 }: RequestUrlBarProps) {
     const apiFetch = useApiFetch()
@@ -48,8 +50,10 @@ export default function RequestUrlBar({
         const parsed = executeRequestSchema.safeParse({
             method,
             url,
+            headers,
             body: body || undefined,
         })
+
         if (!parsed.success) {
             const fieldErrors: Record<string, string> = {}
             for (const issue of parsed.error.issues) {
