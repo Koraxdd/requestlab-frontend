@@ -15,11 +15,33 @@ import type { KeyValueRow } from "./RequestPanel"
 
 type BulkEditDialogProps = {
     rows: KeyValueRow[]
+    onApply: (rows: KeyValueRow[]) => void
 }
 
-export default function BulkEditDialog({ rows }: BulkEditDialogProps) {
+export default function BulkEditDialog({ rows, onApply }: BulkEditDialogProps) {
     const [open, setOpen] = useState<boolean>(false)
     const [text, setText] = useState<string>("")
+
+    const handleApply = () => {
+        const rows = text
+            .split("\n")
+            .filter((line) => line.trim())
+            .map((line) => {
+                const index = line.indexOf(": ")
+                return {
+                    id: crypto.randomUUID(),
+                    key: (index === -1 ? line : line.slice(0, index)).trim(),
+                    value: (index === -1 ? line : line.slice(index + 1)).trim(),
+                    enabled: true,
+                }
+            })
+
+        onApply([
+            ...rows,
+            { id: crypto.randomUUID(), key: "", value: "", enabled: false },
+        ])
+        setOpen(false)
+    }
 
     return (
         <Dialog
@@ -55,8 +77,8 @@ export default function BulkEditDialog({ rows }: BulkEditDialogProps) {
                         className="h-40 rounded border border-[#465169] bg-[#171b23] p-3 text-sm w-full outline-none text-[#dfe6f3]"
                     />
                 </div>
-                <DialogFooter className="">
-                    <Button className="w-full" size="lg">
+                <DialogFooter>
+                    <Button onClick={handleApply} className="w-full" size="lg">
                         Apply changes
                     </Button>
                 </DialogFooter>
