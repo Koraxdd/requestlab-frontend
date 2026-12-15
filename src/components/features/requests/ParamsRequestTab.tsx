@@ -23,7 +23,7 @@ export default function ParamsRequestTab({
                 </h2>
                 <BulkEditDialog
                     rows={rows}
-                    onApply={(rows: KeyValueRow[]) => {
+                    onApply={(rows) => {
                         setRows(rows)
                         setUrl((prev) => setParams(prev, rows))
                     }}

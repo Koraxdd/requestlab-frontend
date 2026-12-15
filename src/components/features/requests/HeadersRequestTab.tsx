@@ -1,9 +1,9 @@
 "use client"
 
-import { X } from "lucide-react"
 import { type Dispatch, type SetStateAction } from "react"
 import type { KeyValueRow } from "./RequestPanel"
 import KeyValueTable from "./KeyValueTable"
+import BulkEditDialog from "./BulkEditDialog"
 
 const HEADINGS = ["key", "value"] as const
 
@@ -22,6 +22,7 @@ export default function HeadersRequestTab({
                 <h2 className="text-xs font-medium text-[#b1bacb]">
                     Request headers
                 </h2>
+                <BulkEditDialog rows={rows} onApply={(rows) => setRows(rows)} />
             </div>
             <KeyValueTable rows={rows} setRows={setRows} />
         </>
