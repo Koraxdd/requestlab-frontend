@@ -20,7 +20,7 @@ export default function ParamsRequestTab({
                 <h2 className="text-xs font-medium text-[#b1bacb]">
                     Query parameters
                 </h2>
-                <BulkEditDialog />
+                <BulkEditDialog rows={rows} />
             </div>
             <KeyValueTable rows={rows} setRows={setRows} setUrl={setUrl} />
         </>
