@@ -33,6 +33,7 @@ export default function RequestPanel({
 
     const [tab, setTab] = useState<RequestTab>("params")
     const [body, setBody] = useState<string>("")
+    const [url, setUrl] = useState<string>("")
     const [headerRows, setHeaderRows] = useState<KeyValueRow[]>([emptyRow()])
     const [paramRows, setParamRows] = useState<KeyValueRow[]>([emptyRow()])
 
@@ -44,6 +45,8 @@ export default function RequestPanel({
             <RequestUrlBar
                 setResponse={setResponse}
                 body={body}
+                url={url}
+                setUrl={setUrl}
                 headerRows={headerRows}
             />
             <div className="mt-4 flex items-center gap-6 border-b border-[#30343e]">
@@ -76,7 +79,11 @@ export default function RequestPanel({
             </div>
             <div className="min-h-52.5 py-4">
                 {tab === "params" && (
-                    <ParamsRequestTab rows={paramRows} setRows={setParamRows} />
+                    <ParamsRequestTab
+                        rows={paramRows}
+                        setRows={setParamRows}
+                        setUrl={setUrl}
+                    />
                 )}
                 {tab === "headers" && (
                     <HeadersRequestTab

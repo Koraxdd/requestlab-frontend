@@ -1,6 +1,6 @@
 "use client"
 
-import { isValidJson } from "@/lib/utils/isValidJson"
+import { isValidJson } from "@/lib/utils/requests/isValidJson"
 
 type BodyRequestTabProps = {
     body: string

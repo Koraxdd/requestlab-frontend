@@ -3,19 +3,27 @@
 import type { Dispatch, SetStateAction } from "react"
 import type { KeyValueRow } from "./RequestPanel"
 import { X } from "lucide-react"
+import { setParams } from "@/lib/utils/requests/setParams"
 
 const HEADINGS = ["key", "value"] as const
 
 type KeyValueTableProps = {
     rows: KeyValueRow[]
     setRows: Dispatch<SetStateAction<KeyValueRow[]>>
+    setUrl?: Dispatch<SetStateAction<string>>
 }
 
-export default function KeyValueTable({ rows, setRows }: KeyValueTableProps) {
+export default function KeyValueTable({
+    rows,
+    setRows,
+    setUrl,
+}: KeyValueTableProps) {
     const updateRow = (id: string, changes: Partial<KeyValueRow>) => {
-        setRows((prev) =>
-            prev.map((row) => (row.id === id ? { ...row, ...changes } : row))
+        const newRows = rows.map((row) =>
+            row.id === id ? { ...row, ...changes } : row
         )
+        setRows(newRows)
+        setUrl?.((prev) => setParams(prev, newRows))
     }
 
     const addRow = () => {
@@ -26,7 +34,9 @@ export default function KeyValueTable({ rows, setRows }: KeyValueTableProps) {
     }
 
     const removeRow = (id: string) => {
-        setRows((prev) => prev.filter((row) => row.id !== id))
+        const newRows = rows.filter((row) => row.id !== id)
+        setRows(newRows)
+        setUrl?.((prev) => setParams(prev, newRows))
     }
 
     return (

@@ -1,17 +1,19 @@
 "use client"
 
-import { type Dispatch, type SetStateAction } from "react"
+import type { Dispatch, SetStateAction } from "react"
 import type { KeyValueRow } from "./RequestPanel"
 import KeyValueTable from "./KeyValueTable"
 
 type ParamsRequestTabProps = {
     rows: KeyValueRow[]
     setRows: Dispatch<SetStateAction<KeyValueRow[]>>
+    setUrl: Dispatch<SetStateAction<string>>
 }
 
 export default function ParamsRequestTab({
     rows,
     setRows,
+    setUrl,
 }: ParamsRequestTabProps) {
     return (
         <>
@@ -23,7 +25,7 @@ export default function ParamsRequestTab({
                     Bulk edit
                 </button>
             </div>
-            <KeyValueTable rows={rows} setRows={setRows} />
+            <KeyValueTable rows={rows} setRows={setRows} setUrl={setUrl} />
         </>
     )
 }

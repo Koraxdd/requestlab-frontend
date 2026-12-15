@@ -10,7 +10,7 @@ import {
 import { execute } from "@/lib/api/execute"
 import { useApiFetch } from "@/lib/api/useApiFetch"
 import { isAppError } from "@/lib/utils/errors"
-import { rowsToHeaders } from "@/lib/utils/rowsToHeaders"
+import { rowsToHeaders } from "@/lib/utils/requests/rowsToHeaders"
 import {
     executeRequestSchema,
     type RequestMethod,
@@ -33,17 +33,20 @@ const METHODS = [
 type RequestUrlBarProps = {
     body: string
     headerRows: KeyValueRow[]
+    url: string
+    setUrl: (url: string) => void
     setResponse: (response: ExecuteResponse) => void
 }
 
 export default function RequestUrlBar({
     body,
     headerRows,
+    url,
+    setUrl,
     setResponse,
 }: RequestUrlBarProps) {
     const apiFetch = useApiFetch()
     const [method, setMethod] = useState<RequestMethod>("GET")
-    const [url, setUrl] = useState<string>("")
     const [isSending, setIsSending] = useState<boolean>(false)
     const [errors, setErrors] = useState<Record<string, string>>({})
     const currentMethod = METHODS.find(({ title }) => method === title)
@@ -130,6 +133,7 @@ export default function RequestUrlBar({
                             setUrl(e.target.value)
                             setErrors({})
                         }}
+                        value={url}
                     />
                     <div className="ml-auto pr-4">
                         <Lock className="size-3.5 text-[#8b95a8]" />

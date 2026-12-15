@@ -1,4 +1,4 @@
-import { valueColor } from "@/lib/utils/valueColor"
+import { valueColor } from "@/lib/utils/requests/valueColor"
 
 export default function ColoredLine({ line }: { line: string }) {
     const index = line.indexOf(`": `)
