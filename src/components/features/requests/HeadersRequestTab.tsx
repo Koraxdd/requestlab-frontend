@@ -5,8 +5,6 @@ import type { KeyValueRow } from "./RequestPanel"
 import KeyValueTable from "./KeyValueTable"
 import BulkEditDialog from "./BulkEditDialog"
 
-const HEADINGS = ["key", "value"] as const
-
 type HeadersRequestTabProps = {
     rows: KeyValueRow[]
     setRows: Dispatch<SetStateAction<KeyValueRow[]>>
