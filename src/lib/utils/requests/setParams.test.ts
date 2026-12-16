@@ -21,9 +21,24 @@ describe("setParams", () => {
         )
     })
 
+    it("appends multiple enabled rows as a chained query string", () => {
+        expect(
+            setParams("https://example.com/posts", [
+                row("a", "1"),
+                row("b", "2"),
+            ])
+        ).toBe("https://example.com/posts?a=1&b=2")
+    })
+
     it("skips disabled rows", () => {
         expect(
             setParams("https://example.com/posts", [row("a", "1", false)])
         ).toBe("https://example.com/posts")
+    })
+
+    it("skips empty keys", () => {
+        expect(setParams("https://example.com/posts", [row("", "1")])).toBe(
+            "https://example.com/posts"
+        )
     })
 })
