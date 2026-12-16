@@ -1,6 +1,6 @@
-import type { HeaderRow } from "@/components/features/requests/RequestPanel"
+import type { KeyValueRow } from "@/components/features/requests/RequestPanel"
 
-export function rowsToHeaders(rows: HeaderRow[]): Record<string, string[]> {
+export function rowsToHeaders(rows: KeyValueRow[]): Record<string, string[]> {
     const headers: Record<string, string[]> = {}
 
     for (const row of rows) {
