@@ -1,7 +1,9 @@
 import ColoredLine from "./ColoredLine"
 
 export default function BodyTab({ body }: { body: string }) {
-    const lines = JSON.stringify(JSON.parse(body), null, 2).split("\n")
+    const lines = body
+        ? JSON.stringify(JSON.parse(body), null, 2).split("\n")
+        : []
 
     return (
         <div className="overflow-auto py-4 text-sm leading-6.25">
