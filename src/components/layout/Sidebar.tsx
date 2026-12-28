@@ -12,9 +12,11 @@ import {
 import LogoutButton from "../ui/LogoutButton"
 import Link from "next/link"
 import { useCollections } from "@/hooks/useCollections"
+import { useCreateCollection } from "@/hooks/useCreateCollection"
 
 export default function Sidebar() {
     const { data: collections } = useCollections()
+    const { mutate: createCollection } = useCreateCollection()
 
     return (
         <aside className="w-65 shrink-0 flex flex-col border-r border-[#2a2d36] bg-[#1b1e25]">
