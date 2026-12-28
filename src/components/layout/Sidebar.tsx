@@ -1,8 +1,21 @@
-import { ChevronDown, Clock, Folder, Globe, Plus } from "lucide-react"
+"use client"
+
+import {
+    ChevronDown,
+    ChevronRight,
+    Clock,
+    Folder,
+    Globe,
+    Plus,
+    Trash,
+} from "lucide-react"
 import LogoutButton from "../ui/LogoutButton"
 import Link from "next/link"
+import { useCollections } from "@/hooks/useCollections"
 
 export default function Sidebar() {
+    const { data: collections } = useCollections()
+
     return (
         <aside className="w-65 shrink-0 flex flex-col border-r border-[#2a2d36] bg-[#1b1e25]">
             <div className="flex items-center h-18 shrink-0 gap-2.5 px-5">
@@ -50,12 +63,35 @@ export default function Sidebar() {
                 </button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto px-2">
-                <div className="px-4 py-8 text-center text-sm text-[#a3adbf]">
-                    <span className="mt-4">A place for your APIs.</span>
-                    <button className="inline-flex items-center justify-center min-h-11 rounded-md px-3 text-sm transition-colors cursor-pointer mt-2 hover:bg-white/5 text-[#9ab2ff]">
-                        Create a collection
-                    </button>
-                </div>
+                {!collections?.length ? (
+                    <div className="px-4 py-8 text-center text-sm text-[#a3adbf]">
+                        <span className="mt-4">A place for your APIs.</span>
+                        <button className="inline-flex items-center justify-center min-h-11 rounded-md px-3 text-sm transition-colors cursor-pointer mt-2 hover:bg-white/5 text-[#9ab2ff]">
+                            Create a collection
+                        </button>
+                    </div>
+                ) : (
+                    collections.map(({ id, name }) => (
+                        <div key={id} className="flex items-center">
+                            <button className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-md px-2.5 text-sm hover:bg-white/5 cursor-pointer">
+                                <ChevronRight className="size-3 text-[#d4d8e1]" />
+                                <Folder className="size-4.25 text-[#d4d8e1]" />
+                                <span className="truncate text-[#d4d8e1]">
+                                    {name}
+                                </span>
+                                <span className="text-xs text-[#a3adbf] ml-auto">
+                                    0
+                                </span>
+                            </button>
+                            <button
+                                title={`Delete collection ${name}`}
+                                className="min-h-11 shrink-0 flex items-center justify-center rounded-md px-3 transition-colors hover:bg-white/5 cursor-pointer text-[#a7b0c0] hover:text-[#ffc1cb]"
+                            >
+                                <Trash className="size-4" />
+                            </button>
+                        </div>
+                    ))
+                )}
                 <button className="min-h-11 w-full flex items-center justify-start gap-2 rounded-md px-3 text-sm transition-colors cursor-pointer hover:bg-white/5 mt-3 text-[#949fb2]">
                     <Plus className="size-3.75" />
                     New collection

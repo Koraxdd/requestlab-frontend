@@ -21,3 +21,8 @@ export type ExecuteResponse = {
     body: string
     durationMs: number
 }
+
+export type CollectionResponse = {
+    id: string
+    name: string
+}
