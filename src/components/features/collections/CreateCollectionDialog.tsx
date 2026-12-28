@@ -4,13 +4,12 @@ import { Button } from "@/components/ui/button"
 import {
     Dialog,
     DialogContent,
-    DialogDescription,
     DialogFooter,
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog"
 import { Spinner } from "@/components/ui/spinner"
-import { useCreateCollection } from "@/hooks/useCreateCollection"
+import { useCreateCollection } from "@/hooks/collections/useCreateCollection"
 import { collectionRequestSchema } from "@/schemas/collection.schema"
 import { useState } from "react"
 import { toast } from "sonner"

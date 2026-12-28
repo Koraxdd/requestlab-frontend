@@ -30,3 +30,16 @@ export async function createCollection(
 
     return res.json()
 }
+
+export async function deleteCollection(
+    apiFetch: ApiFetch,
+    id: string
+): Promise<void> {
+    const res = await apiFetch(`/api/v1/collections/${id}`, {
+        method: "DELETE",
+    })
+
+    if (!res.ok) {
+        throw new Error("Failed to delete collection")
+    }
+}

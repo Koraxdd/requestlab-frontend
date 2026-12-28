@@ -1,19 +1,12 @@
 "use client"
 
-import {
-    ChevronDown,
-    ChevronRight,
-    Clock,
-    Folder,
-    Globe,
-    Plus,
-    Trash,
-} from "lucide-react"
+import { ChevronDown, Clock, Folder, Globe, Plus } from "lucide-react"
 import LogoutButton from "../ui/LogoutButton"
 import Link from "next/link"
-import { useCollections } from "@/hooks/useCollections"
+import { useCollections } from "@/hooks/collections/useCollections"
 import { useState } from "react"
 import CreateCollectionDialog from "../features/collections/CreateCollectionDialog"
+import Collection from "../features/collections/Collection"
 
 export default function Sidebar() {
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
@@ -79,25 +72,11 @@ export default function Sidebar() {
                             </button>
                         </div>
                     ) : (
-                        collections.map(({ id, name }) => (
-                            <div key={id} className="flex items-center">
-                                <button className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-md px-2.5 text-sm hover:bg-white/5 cursor-pointer">
-                                    <ChevronRight className="size-3 text-[#d4d8e1]" />
-                                    <Folder className="size-4.25 text-[#d4d8e1]" />
-                                    <span className="truncate text-[#d4d8e1]">
-                                        {name}
-                                    </span>
-                                    <span className="text-xs text-[#a3adbf] ml-auto">
-                                        0
-                                    </span>
-                                </button>
-                                <button
-                                    title={`Delete collection ${name}`}
-                                    className="min-h-11 shrink-0 flex items-center justify-center rounded-md px-3 transition-colors hover:bg-white/5 cursor-pointer text-[#a7b0c0] hover:text-[#ffc1cb]"
-                                >
-                                    <Trash className="size-4" />
-                                </button>
-                            </div>
+                        collections.map((collection) => (
+                            <Collection
+                                key={collection.id}
+                                collection={collection}
+                            />
                         ))
                     )}
                     <button
