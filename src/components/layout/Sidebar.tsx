@@ -1,4 +1,4 @@
-import { ChevronDown, Clock, Folder, Globe } from "lucide-react"
+import { ChevronDown, Clock, Folder, Globe, Plus } from "lucide-react"
 import LogoutButton from "../ui/LogoutButton"
 import Link from "next/link"
 
@@ -39,6 +39,27 @@ export default function Sidebar() {
                     <Clock className="size-4" />
                     History
                 </Link>
+            </div>
+            <div className="flex items-center justify-between px-5 text-xs font-semibold tracking-[1.4px] text-[#929bab] mt-4">
+                <span>COLLECTIONS</span>
+                <button
+                    title="New collection"
+                    className="flex items-center justify-center min-h-11 rounded-md px-3 transition-colors hover:bg-white/5 -mr-2 cursor-pointer"
+                >
+                    <Plus className="size-4" />
+                </button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto px-2">
+                <div className="px-4 py-8 text-center text-sm text-[#a3adbf]">
+                    <span className="mt-4">A place for your APIs.</span>
+                    <button className="inline-flex items-center justify-center min-h-11 rounded-md px-3 text-sm transition-colors cursor-pointer mt-2 hover:bg-white/5 text-[#9ab2ff]">
+                        Create a collection
+                    </button>
+                </div>
+                <button className="min-h-11 w-full flex items-center justify-start gap-2 rounded-md px-3 text-sm transition-colors cursor-pointer hover:bg-white/5 mt-3 text-[#949fb2]">
+                    <Plus className="size-3.75" />
+                    New collection
+                </button>
             </div>
             <div className="px-3 pb-3 shrink-0 mt-auto">
                 <LogoutButton />
