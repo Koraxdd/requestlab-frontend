@@ -8,6 +8,7 @@ import BodyRequestTab from "./BodyRequestTab"
 import HeadersRequestTab from "./HeadersRequestTab"
 import ParamsRequestTab from "./ParamsRequestTab"
 import SaveRequestPanel from "./SaveRequestPanel"
+import type { RequestMethod } from "@/schemas/execute.schema"
 
 const REQUEST_TABS = ["params", "headers", "body"] as const
 
@@ -35,6 +36,7 @@ export default function RequestPanel({
     const [tab, setTab] = useState<RequestTab>("params")
     const [body, setBody] = useState<string>("")
     const [url, setUrl] = useState<string>("")
+    const [method, setMethod] = useState<RequestMethod>("GET")
     const [headerRows, setHeaderRows] = useState<KeyValueRow[]>([emptyRow()])
     const [paramRows, setParamRows] = useState<KeyValueRow[]>([emptyRow()])
 
@@ -43,11 +45,18 @@ export default function RequestPanel({
 
     return (
         <>
-            <SaveRequestPanel />
+            <SaveRequestPanel
+                body={body}
+                url={url}
+                headerRows={headerRows}
+                method={method}
+            />
             <RequestUrlBar
                 setResponse={setResponse}
                 body={body}
                 url={url}
+                method={method}
+                setMethod={setMethod}
                 setUrl={setUrl}
                 headerRows={headerRows}
             />

@@ -6,15 +6,34 @@ import {
     SelectItem,
     SelectTrigger,
 } from "@/components/ui/select"
+import { useSaveRequest } from "@/hooks/collections/requests/useSaveRequest"
 import { useCollections } from "@/hooks/collections/useCollections"
 import { Save } from "lucide-react"
 import { useEffect, useState } from "react"
+import type { KeyValueRow } from "./RequestPanel"
+import type { RequestMethod } from "@/schemas/execute.schema"
+import { toast } from "sonner"
+import { savedRequestRequestSchema } from "@/schemas/savedRequest"
 
-export default function SaveRequestPanel() {
+type SaveRequestPanelProps = {
+    body: string
+    url: string
+    headerRows: KeyValueRow[]
+    method: RequestMethod
+}
+
+export default function SaveRequestPanel({
+    body,
+    url,
+    headerRows,
+    method,
+}: SaveRequestPanelProps) {
+    const { mutate: saveRequest } = useSaveRequest()
     const { data: collections = [] } = useCollections()
     const [selectedCollectionId, setSelectedCollectionId] = useState<
         string | null
     >(null)
+    const [name, setName] = useState<string>("")
 
     useEffect(() => {
         if (collections.length > 0 && !selectedCollectionId) {
@@ -25,6 +44,42 @@ export default function SaveRequestPanel() {
     const selectedCollection = collections.find(
         (collection) => selectedCollectionId === collection.id
     )
+
+    const onSave = () => {
+        if (!selectedCollectionId) {
+            return
+        }
+
+        const headers = headerRows.map(({ id, ...header }) => header)
+
+        const result = savedRequestRequestSchema.safeParse({
+            name,
+            method,
+            url,
+            headers,
+            body,
+        })
+
+        if (!result.success) {
+            toast.error(result.error.issues[0].message)
+            return
+        }
+
+        saveRequest(
+            {
+                collectionId: selectedCollectionId,
+                request: result.data,
+            },
+            {
+                onSuccess: () => {
+                    toast.success("Request saved!")
+                },
+                onError: () => {
+                    toast.error("Failed to save request")
+                },
+            }
+        )
+    }
 
     return (
         <>
@@ -67,10 +122,14 @@ export default function SaveRequestPanel() {
                 <input
                     title="Click to rename request"
                     maxLength={100}
+                    onChange={(e) => setName(e.target.value)}
                     className="h-11 outline-none w-full transition-colors max-w-lg rounded-md border border-transparent bg-transparent px-2 text-[20px] font-semibold tracking-[-0.4px] text-[#edf0f7] placeholder:text-[#a4afc2] hover:border-[#3c4352] focus:border-[#7193ff] focus:bg-[#20242c]"
                     placeholder="Name your request"
                 />
-                <button className="flex min-h-11 items-center justify-center gap-2 rounded-md px-3 transition-colors cursor-pointer text-xs hover:bg-white/5 shrink-0 border border-[#363c48] text-[#bbc4d4]">
+                <button
+                    onClick={onSave}
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-md px-3 transition-colors cursor-pointer text-xs hover:bg-white/5 shrink-0 border border-[#363c48] text-[#bbc4d4]"
+                >
                     <Save className="size-3.75" />
                     Save
                 </button>

@@ -34,6 +34,8 @@ type RequestUrlBarProps = {
     body: string
     headerRows: KeyValueRow[]
     url: string
+    method: RequestMethod
+    setMethod: (method: RequestMethod) => void
     setUrl: (url: string) => void
     setResponse: (response: ExecuteResponse) => void
 }
@@ -42,11 +44,12 @@ export default function RequestUrlBar({
     body,
     headerRows,
     url,
+    method,
+    setMethod,
     setUrl,
     setResponse,
 }: RequestUrlBarProps) {
     const apiFetch = useApiFetch()
-    const [method, setMethod] = useState<RequestMethod>("GET")
     const [isSending, setIsSending] = useState<boolean>(false)
     const [errors, setErrors] = useState<Record<string, string>>({})
     const currentMethod = METHODS.find(({ title }) => method === title)

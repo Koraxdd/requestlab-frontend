@@ -1,0 +1,21 @@
+import type { SavedRequestResponse } from "@/types/api.types"
+import type { ApiFetch } from "./useApiFetch"
+import type { SavedRequestRequest } from "@/schemas/savedRequest"
+
+export async function saveRequest(
+    apiFetch: ApiFetch,
+    id: string,
+    request: SavedRequestRequest
+): Promise<SavedRequestResponse> {
+    const res = await apiFetch(`/api/v1/collections/${id}/requests`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(request),
+    })
+
+    if (!res.ok) {
+        throw new Error("Failed to save request")
+    }
+
+    return res.json()
+}
