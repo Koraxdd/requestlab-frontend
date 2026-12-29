@@ -111,7 +111,7 @@ export default function RequestUrlBar({
                             alignItemWithTrigger={false}
                             sideOffset={5}
                             align="start"
-                            className="w-24 rounded-md border-[#3c4352] bg-[#20242c] p-1 text-[#c7cfdf]"
+                            className="w-24 rounded-md ring-[#3c4352] bg-[#20242c] p-1 text-[#c7cfdf]"
                         >
                             {METHODS.map(({ title, color }) => (
                                 <SelectItem
