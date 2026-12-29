@@ -7,6 +7,7 @@ import type { ExecuteResponse } from "@/types/api.types"
 import BodyRequestTab from "./BodyRequestTab"
 import HeadersRequestTab from "./HeadersRequestTab"
 import ParamsRequestTab from "./ParamsRequestTab"
+import { Save } from "lucide-react"
 
 const REQUEST_TABS = ["params", "headers", "body"] as const
 
@@ -42,6 +43,18 @@ export default function RequestPanel({
 
     return (
         <>
+            <div className="flex justify-between mb-5">
+                <input
+                    title="Click to rename request"
+                    maxLength={100}
+                    className="h-11 outline-none w-full transition-colors max-w-lg rounded-md border border-transparent bg-transparent px-2 text-[20px] font-semibold tracking-[-0.4px] text-[#edf0f7] placeholder:text-[#a4afc2] hover:border-[#3c4352] focus:border-[#7193ff] focus:bg-[#20242c]"
+                    placeholder="Name your request"
+                />
+                <button className="flex min-h-11 items-center justify-center gap-2 rounded-md px-3 transition-colors cursor-pointer text-xs hover:bg-white/5 shrink-0 border border-[#363c48] text-[#bbc4d4]">
+                    <Save className="size-3.75" />
+                    Save
+                </button>
+            </div>
             <RequestUrlBar
                 setResponse={setResponse}
                 body={body}
