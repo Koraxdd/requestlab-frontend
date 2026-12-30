@@ -34,7 +34,9 @@ export default function Collection({
                     <span className="truncate text-[#d4d8e1]">
                         {collection.name}
                     </span>
-                    <span className="text-xs text-[#a3adbf] ml-auto">0</span>
+                    <span className="text-xs text-[#a3adbf] ml-auto">
+                        {savedRequests.length}
+                    </span>
                 </button>
                 <button
                     title={`Delete collection ${collection.name}`}
