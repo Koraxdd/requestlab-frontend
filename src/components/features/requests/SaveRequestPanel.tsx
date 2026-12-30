@@ -14,6 +14,7 @@ import type { KeyValueRow } from "./RequestPanel"
 import type { RequestMethod } from "@/schemas/execute.schema"
 import { toast } from "sonner"
 import { savedRequestRequestSchema } from "@/schemas/savedRequest"
+import { useWorkspace } from "@/providers/WorkspaceProvider"
 
 type SaveRequestPanelProps = {
     body: string
@@ -33,7 +34,7 @@ export default function SaveRequestPanel({
     const [selectedCollectionId, setSelectedCollectionId] = useState<
         string | null
     >(null)
-    const [name, setName] = useState<string>("")
+    const { name, setName } = useWorkspace()
 
     useEffect(() => {
         if (collections.length > 0 && !selectedCollectionId) {
@@ -122,6 +123,7 @@ export default function SaveRequestPanel({
                 <input
                     title="Click to rename request"
                     maxLength={100}
+                    value={name}
                     onChange={(e) => setName(e.target.value)}
                     className="h-11 outline-none w-full transition-colors max-w-lg rounded-md border border-transparent bg-transparent px-2 text-[20px] font-semibold tracking-[-0.4px] text-[#edf0f7] placeholder:text-[#a4afc2] hover:border-[#3c4352] focus:border-[#7193ff] focus:bg-[#20242c]"
                     placeholder="Name your request"

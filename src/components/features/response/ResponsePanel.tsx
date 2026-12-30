@@ -1,6 +1,5 @@
 "use client"
 
-import type { ExecuteResponse } from "@/types/api.types"
 import { cn } from "cn"
 import { ArrowRight } from "lucide-react"
 import { useState } from "react"
@@ -8,17 +7,15 @@ import BodyTab from "./BodyResponseTab"
 import HeadersTab from "./HeadersResponseTab"
 import CopyResponseButton from "./CopyResponseButton"
 import DownloadResponseButton from "./DownloadResponseButton"
+import { useWorkspace } from "@/providers/WorkspaceProvider"
 
 const RESPONSE_TABS = ["body", "headers", "cookies"] as const
 
 type ResponseTab = (typeof RESPONSE_TABS)[number]
 
-export default function ResponsePanel({
-    response,
-}: {
-    response?: ExecuteResponse
-}) {
+export default function ResponsePanel() {
     const [tab, setTab] = useState<ResponseTab>("body")
+    const { response } = useWorkspace()
 
     return (
         <>

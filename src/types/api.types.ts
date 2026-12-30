@@ -38,6 +38,6 @@ export type SavedRequestResponse = {
     name: string
     method: RequestMethod
     url: string
-    headers: HeaderRowData[] | null
+    headers: HeaderRowData[]
     body: string | null
 }
