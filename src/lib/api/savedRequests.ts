@@ -32,3 +32,14 @@ export async function fetchSavedRequests(
 
     return res.json()
 }
+
+export async function deleteSavedRequest(
+    apiFetch: ApiFetch,
+    id: string
+): Promise<void> {
+    const res = await apiFetch(`/api/v1/requests/${id}`, { method: "DELETE" })
+
+    if (!res.ok) {
+        throw new Error("Failed to delete request")
+    }
+}

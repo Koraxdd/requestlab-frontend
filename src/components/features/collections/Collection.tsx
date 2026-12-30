@@ -39,9 +39,9 @@ export default function Collection({
                 <button
                     title={`Delete collection ${collection.name}`}
                     onClick={() => setIsDialogOpen(true)}
-                    className="min-h-11 shrink-0 flex items-center justify-center rounded-md px-3 transition-colors hover:bg-white/5 cursor-pointer text-[#a7b0c0] hover:text-[#ffc1cb]"
+                    className="min-h-11 w-11 shrink-0 flex items-center justify-center rounded-md px-3 transition-colors hover:bg-white/5 cursor-pointer text-[#a7b0c0] hover:text-[#ffc1cb]"
                 >
-                    <Trash className="size-4" />
+                    <Trash className="size-3.5" />
                 </button>
             </div>
             {isExpanded &&
