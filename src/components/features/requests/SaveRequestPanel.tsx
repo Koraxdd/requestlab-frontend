@@ -6,7 +6,7 @@ import {
     SelectItem,
     SelectTrigger,
 } from "@/components/ui/select"
-import { useSaveRequest } from "@/hooks/collections/requests/useSaveRequest"
+import { useSaveRequest } from "@/hooks/requests/useSaveRequest"
 import { useCollections } from "@/hooks/collections/useCollections"
 import { Save } from "lucide-react"
 import { useEffect, useState } from "react"

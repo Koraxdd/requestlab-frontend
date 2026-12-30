@@ -1,7 +1,12 @@
+"use client"
+
 import type { CollectionResponse } from "@/types/api.types"
 import { ChevronRight, Folder, Trash } from "lucide-react"
 import DeleteCollectionDialog from "./DeleteCollectionDialog"
 import { useState } from "react"
+import { useSavedRequests } from "@/hooks/requests/useSavedRequests"
+import { cn } from "cn"
+import SavedRequest from "./SavedRequest"
 
 export default function Collection({
     collection,
@@ -9,29 +14,45 @@ export default function Collection({
     collection: CollectionResponse
 }) {
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
+    const [isExpanded, setIsExpanded] = useState<boolean>(false)
+    const { data: savedRequests = [] } = useSavedRequests(collection.id)
 
     return (
-        <div className="flex items-center">
-            <button className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-md px-2.5 text-sm hover:bg-white/5 cursor-pointer">
-                <ChevronRight className="size-3 text-[#d4d8e1]" />
-                <Folder className="size-4.25 text-[#d4d8e1]" />
-                <span className="truncate text-[#d4d8e1]">
-                    {collection.name}
-                </span>
-                <span className="text-xs text-[#a3adbf] ml-auto">0</span>
-            </button>
-            <button
-                title={`Delete collection ${collection.name}`}
-                onClick={() => setIsDialogOpen(true)}
-                className="min-h-11 shrink-0 flex items-center justify-center rounded-md px-3 transition-colors hover:bg-white/5 cursor-pointer text-[#a7b0c0] hover:text-[#ffc1cb]"
-            >
-                <Trash className="size-4" />
-            </button>
+        <>
+            <div className="flex items-center">
+                <button
+                    onClick={() => setIsExpanded((prev) => !prev)}
+                    className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-md px-2.5 text-sm hover:bg-white/5 cursor-pointer"
+                >
+                    <ChevronRight
+                        className={cn(
+                            "size-3 text-[#d4d8e1] transition-transform duration-200 ease-in-out",
+                            isExpanded && "rotate-90"
+                        )}
+                    />
+                    <Folder className="size-4.25 text-[#d4d8e1]" />
+                    <span className="truncate text-[#d4d8e1]">
+                        {collection.name}
+                    </span>
+                    <span className="text-xs text-[#a3adbf] ml-auto">0</span>
+                </button>
+                <button
+                    title={`Delete collection ${collection.name}`}
+                    onClick={() => setIsDialogOpen(true)}
+                    className="min-h-11 shrink-0 flex items-center justify-center rounded-md px-3 transition-colors hover:bg-white/5 cursor-pointer text-[#a7b0c0] hover:text-[#ffc1cb]"
+                >
+                    <Trash className="size-4" />
+                </button>
+            </div>
+            {isExpanded &&
+                savedRequests.map((request) => (
+                    <SavedRequest key={request.id} request={request} />
+                ))}
             <DeleteCollectionDialog
                 isOpen={isDialogOpen}
                 closeDialog={() => setIsDialogOpen(false)}
                 collection={collection}
             />
-        </div>
+        </>
     )
 }

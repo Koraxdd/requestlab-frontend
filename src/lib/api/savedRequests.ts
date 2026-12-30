@@ -19,3 +19,16 @@ export async function saveRequest(
 
     return res.json()
 }
+
+export async function fetchSavedRequests(
+    apiFetch: ApiFetch,
+    id: string
+): Promise<SavedRequestResponse[]> {
+    const res = await apiFetch(`/api/v1/collections/${id}/requests`)
+
+    if (!res.ok) {
+        throw new Error("Failed to fetch saved requests")
+    }
+
+    return res.json()
+}
