@@ -22,7 +22,7 @@ import { useState } from "react"
 import { toast } from "sonner"
 import type { KeyValueRow } from "./RequestPanel"
 
-const METHODS = [
+export const METHODS = [
     { title: "GET", color: "text-emerald-400" },
     { title: "POST", color: "text-amber-300" },
     { title: "PUT", color: "text-sky-400" },
