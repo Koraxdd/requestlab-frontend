@@ -17,8 +17,10 @@ export function useSaveRequest() {
             collectionId: string
             request: SavedRequestRequest
         }) => saveRequest(apiFetch, collectionId, request),
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["requests"] })
+        onSuccess: (_, variables) => {
+            queryClient.invalidateQueries({
+                queryKey: ["requests", variables.collectionId],
+            })
         },
     })
 }

@@ -8,7 +8,7 @@ export function useSavedRequests(collectionId: string) {
     const apiFetch = useApiFetch()
 
     return useQuery({
-        queryKey: ["requests"],
+        queryKey: ["requests", collectionId],
         queryFn: () => fetchSavedRequests(apiFetch, collectionId),
     })
 }
