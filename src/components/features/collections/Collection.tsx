@@ -47,8 +47,14 @@ export default function Collection({
                 </button>
             </div>
             {isExpanded &&
-                savedRequests.map((request) => (
-                    <SavedRequest key={request.id} request={request} />
+                (savedRequests.length > 0 ? (
+                    savedRequests.map((request) => (
+                        <SavedRequest key={request.id} request={request} />
+                    ))
+                ) : (
+                    <p className="py-2 pl-8 text-sm text-[#a3adbf]">
+                        No saved requests
+                    </p>
                 ))}
             <DeleteCollectionDialog
                 isOpen={isDialogOpen}
