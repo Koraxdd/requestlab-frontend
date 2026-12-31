@@ -18,12 +18,14 @@ type DeleteCollectionDialogProps = {
     isOpen: boolean
     closeDialog: () => void
     collection: CollectionResponse
+    requestsAmount: number
 }
 
 export default function DeleteCollectionDialog({
     isOpen,
     closeDialog,
     collection,
+    requestsAmount,
 }: DeleteCollectionDialogProps) {
     const { mutate: deleteCollection, isPending } = useDeleteCollection()
 
@@ -47,8 +49,10 @@ export default function DeleteCollectionDialog({
                         Delete collection?
                     </DialogTitle>
                     <DialogDescription className="mt-1 wrap-break-word text-sm text-[#b9c5d8]">
-                        "{collection.name}" will be removed. This can't be
-                        undone.
+                        {requestsAmount > 0
+                            ? `"${collection.name}" will be removed along with ${requestsAmount === 1 ? "1 saved request." : `${requestsAmount} saved requests.`}`
+                            : `"${collection.name}" will be removed.`}{" "}
+                        This can't be undone.
                     </DialogDescription>
                 </DialogHeader>
                 <DialogFooter className="flex justify-end gap-2">

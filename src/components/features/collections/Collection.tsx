@@ -60,6 +60,7 @@ export default function Collection({
                 isOpen={isDialogOpen}
                 closeDialog={() => setIsDialogOpen(false)}
                 collection={collection}
+                requestsAmount={savedRequests.length}
             />
         </>
     )
