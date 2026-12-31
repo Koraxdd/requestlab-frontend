@@ -6,6 +6,7 @@ import DeleteRequestDialog from "./DeleteRequestDialog"
 import { useState } from "react"
 import { METHODS } from "../requests/RequestUrlBar"
 import { useWorkspace } from "@/providers/WorkspaceProvider"
+import { cn } from "cn"
 
 export default function SavedRequest({
     request,
@@ -13,7 +14,7 @@ export default function SavedRequest({
     request: SavedRequestResponse
 }) {
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
-    const { loadRequest } = useWorkspace()
+    const { loadRequest, loadedRequestId } = useWorkspace()
 
     const methodColor = METHODS.find(
         (method) => method.title === request.method
@@ -21,7 +22,12 @@ export default function SavedRequest({
 
     return (
         <>
-            <div className="my-0.5 flex items-center rounded bg-[#29344e] text-[#e4eaff]">
+            <div
+                className={cn(
+                    "my-0.5 flex items-center rounded text-[#e4eaff]",
+                    loadedRequestId === request.id && "bg-[#29344e]"
+                )}
+            >
                 <button
                     onClick={() => loadRequest(request)}
                     className="min-h-11 flex min-w-0 flex-1 items-center gap-2 rounded pl-6 text-left text-sm hover:bg-white/5 transition-colors cursor-pointer"
