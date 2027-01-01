@@ -41,6 +41,17 @@ function useWorkspaceState() {
         setLoadedRequestId(saved.id)
     }
 
+    const unloadRequest = () => {
+        setName("")
+        setBody("")
+        setUrl("")
+        setMethod("GET")
+        setHeaderRows([emptyRow()])
+        setParamRows([emptyRow()])
+        setResponse(undefined)
+        setLoadedRequestId(null)
+    }
+
     return {
         name,
         setName,
@@ -58,6 +69,7 @@ function useWorkspaceState() {
         setResponse,
         loadedRequestId,
         loadRequest,
+        unloadRequest,
     }
 }
 
