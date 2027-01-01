@@ -22,13 +22,20 @@ import { useState } from "react"
 import { toast } from "sonner"
 import type { KeyValueRow } from "./RequestPanel"
 
-export const METHODS = [
-    { title: "GET", color: "text-emerald-400" },
-    { title: "POST", color: "text-amber-300" },
-    { title: "PUT", color: "text-sky-400" },
-    { title: "PATCH", color: "text-purple-400" },
-    { title: "DELETE", color: "text-rose-400" },
-] as const
+export const METHODS: Record<RequestMethod, string> = {
+    GET: "text-emerald-400",
+    POST: "text-amber-300",
+    PUT: "text-sky-400",
+    PATCH: "text-purple-400",
+    DELETE: "text-rose-400",
+} as const
+
+const METHOD_LIST = (Object.entries(METHODS) as [RequestMethod, string][]).map(
+    ([title, color]) => ({
+        title,
+        color,
+    })
+)
 
 type RequestUrlBarProps = {
     body: string
@@ -52,7 +59,7 @@ export default function RequestUrlBar({
     const apiFetch = useApiFetch()
     const [isSending, setIsSending] = useState<boolean>(false)
     const [errors, setErrors] = useState<Record<string, string>>({})
-    const currentMethod = METHODS.find(({ title }) => method === title)
+    const methodColor = METHODS[method]
 
     const onSend = async () => {
         const parsed = executeRequestSchema.safeParse({
@@ -106,9 +113,7 @@ export default function RequestUrlBar({
                         onValueChange={(val) => setMethod(val as RequestMethod)}
                     >
                         <SelectTrigger className="h-full! focus-visible:ring-0 w-24 rounded-none rounded-l-md border-0 border-r border-[#3c4352] cursor-pointer bg-transparent! pl-3 font-semibold hover:bg-[#282d37]! transition-colors">
-                            <span className={currentMethod?.color}>
-                                {method}
-                            </span>
+                            <span className={methodColor}>{method}</span>
                         </SelectTrigger>
                         <SelectContent
                             alignItemWithTrigger={false}
@@ -116,7 +121,7 @@ export default function RequestUrlBar({
                             align="start"
                             className="w-24 rounded-md ring-[#3c4352] bg-[#20242c] p-1 text-[#c7cfdf]"
                         >
-                            {METHODS.map(({ title, color }) => (
+                            {METHOD_LIST.map(({ title, color }) => (
                                 <SelectItem
                                     key={title}
                                     value={title}

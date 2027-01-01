@@ -7,7 +7,7 @@ import { METHODS } from "./RequestUrlBar"
 export default function RequestToggleTabs() {
     const { method, name, unloadRequest } = useWorkspace()
 
-    const methodColor = METHODS.find((m) => m.title === method)?.color
+    const methodColor = METHODS[method]
 
     return (
         <div className="flex min-h-11 shrink-0 border-b border-[#30343f] bg-[#191c22]">

@@ -16,9 +16,7 @@ export default function SavedRequest({
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
     const { loadRequest, loadedRequestId } = useWorkspace()
 
-    const methodColor = METHODS.find(
-        (method) => method.title === request.method
-    )?.color
+    const methodColor = METHODS[request.method]
 
     return (
         <>
