@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog"
 import { Spinner } from "@/components/ui/spinner"
 import { useDeleteSavedRequest } from "@/hooks/requests/useDeleteSavedRequest"
+import { useWorkspace } from "@/providers/WorkspaceProvider"
 import type { SavedRequestResponse } from "@/types/api.types"
 import { toast } from "sonner"
 
@@ -26,11 +27,13 @@ export default function DeleteRequestDialog({
     request,
 }: DeleteRequestDialogProps) {
     const { mutate: deleteRequest, isPending } = useDeleteSavedRequest()
+    const { unloadRequest } = useWorkspace()
 
     const handleDeleteRequest = () => {
         deleteRequest(request.id, {
             onSuccess: () => {
                 toast.success(`Request ${request.name} deleted`)
+                unloadRequest()
                 closeDialog()
             },
             onError: () => {
