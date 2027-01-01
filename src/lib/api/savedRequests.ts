@@ -43,3 +43,21 @@ export async function deleteSavedRequest(
         throw new Error("Failed to delete request")
     }
 }
+
+export async function updateSavedRequest(
+    apiFetch: ApiFetch,
+    id: string,
+    request: SavedRequestRequest
+): Promise<SavedRequestResponse> {
+    const res = await apiFetch(`/api/v1/requests/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(request),
+    })
+
+    if (!res.ok) {
+        throw new Error("Failed to update request")
+    }
+
+    return res.json()
+}

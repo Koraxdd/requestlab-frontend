@@ -15,6 +15,7 @@ import type { RequestMethod } from "@/schemas/execute.schema"
 import { toast } from "sonner"
 import { savedRequestRequestSchema } from "@/schemas/savedRequest"
 import { useWorkspace } from "@/providers/WorkspaceProvider"
+import { useUpdateSavedRequest } from "@/hooks/requests/useUpdateSavedRequest"
 
 type SaveRequestPanelProps = {
     body: string
@@ -30,11 +31,12 @@ export default function SaveRequestPanel({
     method,
 }: SaveRequestPanelProps) {
     const { mutate: saveRequest } = useSaveRequest()
+    const { mutate: updateSavedRequest } = useUpdateSavedRequest()
     const { data: collections = [] } = useCollections()
     const [selectedCollectionId, setSelectedCollectionId] = useState<
         string | null
     >(null)
-    const { name, setName } = useWorkspace()
+    const { name, setName, loadedRequestId } = useWorkspace()
 
     useEffect(() => {
         if (collections.length > 0 && !selectedCollectionId) {
@@ -66,20 +68,34 @@ export default function SaveRequestPanel({
             return
         }
 
-        saveRequest(
-            {
-                collectionId: selectedCollectionId,
-                request: result.data,
-            },
-            {
-                onSuccess: () => {
-                    toast.success("Request saved!")
+        if (loadedRequestId) {
+            updateSavedRequest(
+                { id: loadedRequestId, request: result.data },
+                {
+                    onSuccess: () => {
+                        toast.success("Request updated!")
+                    },
+                    onError: () => {
+                        toast.error("Failed to update request")
+                    },
+                }
+            )
+        } else {
+            saveRequest(
+                {
+                    collectionId: selectedCollectionId,
+                    request: result.data,
                 },
-                onError: () => {
-                    toast.error("Failed to save request")
-                },
-            }
-        )
+                {
+                    onSuccess: () => {
+                        toast.success("Request saved!")
+                    },
+                    onError: () => {
+                        toast.error("Failed to save request")
+                    },
+                }
+            )
+        }
     }
 
     return (

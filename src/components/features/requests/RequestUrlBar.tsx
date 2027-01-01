@@ -59,6 +59,7 @@ export default function RequestUrlBar({
     const apiFetch = useApiFetch()
     const [isSending, setIsSending] = useState<boolean>(false)
     const [errors, setErrors] = useState<Record<string, string>>({})
+
     const methodColor = METHODS[method]
 
     const onSend = async () => {
