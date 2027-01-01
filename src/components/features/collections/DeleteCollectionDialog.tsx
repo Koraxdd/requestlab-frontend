@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog"
 import { Spinner } from "@/components/ui/spinner"
 import { useDeleteCollection } from "@/hooks/collections/useDeleteCollection"
+import { useWorkspace } from "@/providers/WorkspaceProvider"
 import type { CollectionResponse } from "@/types/api.types"
 import { toast } from "sonner"
 
@@ -19,6 +20,7 @@ type DeleteCollectionDialogProps = {
     closeDialog: () => void
     collection: CollectionResponse
     requestsAmount: number
+    needsUnload: boolean
 }
 
 export default function DeleteCollectionDialog({
@@ -26,13 +28,18 @@ export default function DeleteCollectionDialog({
     closeDialog,
     collection,
     requestsAmount,
+    needsUnload,
 }: DeleteCollectionDialogProps) {
     const { mutate: deleteCollection, isPending } = useDeleteCollection()
+    const { unloadRequest } = useWorkspace()
 
     const handleDeleteCollection = () => {
         deleteCollection(collection.id, {
             onSuccess: () => {
                 toast.success(`Collection ${collection.name} deleted`)
+                if (needsUnload) {
+                    unloadRequest()
+                }
                 closeDialog()
             },
             onError: () => {

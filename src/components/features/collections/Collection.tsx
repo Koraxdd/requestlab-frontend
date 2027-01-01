@@ -3,10 +3,11 @@
 import type { CollectionResponse } from "@/types/api.types"
 import { ChevronRight, Folder, Trash } from "lucide-react"
 import DeleteCollectionDialog from "./DeleteCollectionDialog"
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { useSavedRequests } from "@/hooks/requests/useSavedRequests"
 import { cn } from "cn"
 import SavedRequest from "./SavedRequest"
+import { useWorkspace } from "@/providers/WorkspaceProvider"
 
 export default function Collection({
     collection,
@@ -16,6 +17,11 @@ export default function Collection({
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
     const [isExpanded, setIsExpanded] = useState<boolean>(false)
     const { data: savedRequests = [] } = useSavedRequests(collection.id)
+    const { loadedRequestId } = useWorkspace()
+
+    const needsUnload = useMemo(() => {
+        return savedRequests.some((request) => request.id === loadedRequestId)
+    }, [savedRequests, loadedRequestId])
 
     return (
         <>
@@ -61,6 +67,7 @@ export default function Collection({
                 closeDialog={() => setIsDialogOpen(false)}
                 collection={collection}
                 requestsAmount={savedRequests.length}
+                needsUnload={needsUnload}
             />
         </>
     )
