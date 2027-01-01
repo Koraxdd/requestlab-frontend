@@ -9,7 +9,7 @@ import {
 import { useSaveRequest } from "@/hooks/requests/useSaveRequest"
 import { useCollections } from "@/hooks/collections/useCollections"
 import { Save } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import type { KeyValueRow } from "./RequestPanel"
 import type { RequestMethod } from "@/schemas/execute.schema"
 import { toast } from "sonner"
@@ -44,9 +44,11 @@ export default function SaveRequestPanel({
         }
     }, [collections, selectedCollectionId])
 
-    const selectedCollection = collections.find(
-        (collection) => selectedCollectionId === collection.id
-    )
+    const selectedCollection = useMemo(() => {
+        return collections.find(
+            (collection) => selectedCollectionId === collection.id
+        )
+    }, [collections, selectedCollectionId])
 
     const onSave = () => {
         if (!selectedCollectionId) {
