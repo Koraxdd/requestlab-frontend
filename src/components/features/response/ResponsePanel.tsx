@@ -9,7 +9,7 @@ import CopyResponseButton from "./CopyResponseButton"
 import DownloadResponseButton from "./DownloadResponseButton"
 import { useWorkspace } from "@/providers/WorkspaceProvider"
 
-const RESPONSE_TABS = ["body", "headers", "cookies"] as const
+const RESPONSE_TABS = ["body", "headers"] as const
 
 type ResponseTab = (typeof RESPONSE_TABS)[number]
 
