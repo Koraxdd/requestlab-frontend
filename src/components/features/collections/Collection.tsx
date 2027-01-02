@@ -1,20 +1,22 @@
 "use client"
 
 import type { CollectionResponse } from "@/types/api.types"
-import { ChevronRight, Folder, Trash } from "lucide-react"
+import { ChevronRight, Folder, Pencil, Trash } from "lucide-react"
 import DeleteCollectionDialog from "./DeleteCollectionDialog"
 import { useMemo, useState } from "react"
 import { useSavedRequests } from "@/hooks/requests/useSavedRequests"
 import { cn } from "cn"
 import SavedRequest from "./SavedRequest"
 import { useWorkspace } from "@/providers/WorkspaceProvider"
+import RenameCollectionDialog from "./RenameCollectionDialog"
 
 export default function Collection({
     collection,
 }: {
     collection: CollectionResponse
 }) {
-    const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
+    const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState<boolean>(false)
+    const [isRenameDialogOpen, setIsRenameDialogOpen] = useState<boolean>(false)
     const [isExpanded, setIsExpanded] = useState<boolean>(false)
     const { data: savedRequests = [] } = useSavedRequests(collection.id)
     const { loadedRequestId } = useWorkspace()
@@ -45,8 +47,15 @@ export default function Collection({
                     </span>
                 </button>
                 <button
+                    title={`Rename collection ${collection.name}`}
+                    onClick={() => setIsRenameDialogOpen(true)}
+                    className="flex min-h-11 items-center justify-center rounded-md px-3 transition-colors hover:bg-white/5 cursor-pointer shrink-0 w-11 text-[#a7b0c0] hover:text-[#c2d0ff]"
+                >
+                    <Pencil className="size-3.5" />
+                </button>
+                <button
                     title={`Delete collection ${collection.name}`}
-                    onClick={() => setIsDialogOpen(true)}
+                    onClick={() => setIsDeleteDialogOpen(true)}
                     className="min-h-11 w-11 shrink-0 flex items-center justify-center rounded-md px-3 transition-colors hover:bg-white/5 cursor-pointer text-[#a7b0c0] hover:text-[#ffc1cb]"
                 >
                     <Trash className="size-3.5" />
@@ -63,11 +72,16 @@ export default function Collection({
                     </p>
                 ))}
             <DeleteCollectionDialog
-                isOpen={isDialogOpen}
-                closeDialog={() => setIsDialogOpen(false)}
+                isOpen={isDeleteDialogOpen}
+                closeDialog={() => setIsDeleteDialogOpen(false)}
                 collection={collection}
                 requestsAmount={savedRequests.length}
                 needsUnload={needsUnload}
+            />
+            <RenameCollectionDialog
+                isOpen={isRenameDialogOpen}
+                closeDialog={() => setIsRenameDialogOpen(false)}
+                collection={collection}
             />
         </>
     )
