@@ -3,10 +3,11 @@
 import { useState } from "react"
 import RequestUrlBar from "./RequestUrlBar"
 import { cn } from "cn"
-import type { ExecuteResponse } from "@/types/api.types"
 import BodyRequestTab from "./BodyRequestTab"
 import HeadersRequestTab from "./HeadersRequestTab"
 import ParamsRequestTab from "./ParamsRequestTab"
+import SaveRequestPanel from "./SaveRequestPanel"
+import { useWorkspace } from "@/providers/WorkspaceProvider"
 
 const REQUEST_TABS = ["params", "headers", "body"] as const
 
@@ -19,33 +20,39 @@ export type KeyValueRow = {
     enabled: boolean
 }
 
-export default function RequestPanel({
-    setResponse,
-}: {
-    setResponse: (response: ExecuteResponse) => void
-}) {
-    const emptyRow = () => ({
-        id: crypto.randomUUID(),
-        key: "",
-        value: "",
-        enabled: false,
-    })
-
+export default function RequestPanel() {
     const [tab, setTab] = useState<RequestTab>("params")
-    const [body, setBody] = useState<string>("")
-    const [url, setUrl] = useState<string>("")
-    const [headerRows, setHeaderRows] = useState<KeyValueRow[]>([emptyRow()])
-    const [paramRows, setParamRows] = useState<KeyValueRow[]>([emptyRow()])
+    const {
+        body,
+        setBody,
+        url,
+        setUrl,
+        method,
+        setMethod,
+        headerRows,
+        setHeaderRows,
+        paramRows,
+        setParamRows,
+        setResponse,
+    } = useWorkspace()
 
     const headersCount = headerRows.filter((row) => row.enabled).length
     const paramsCount = paramRows.filter((row) => row.enabled).length
 
     return (
         <>
+            <SaveRequestPanel
+                body={body}
+                url={url}
+                headerRows={headerRows}
+                method={method}
+            />
             <RequestUrlBar
                 setResponse={setResponse}
                 body={body}
                 url={url}
+                method={method}
+                setMethod={setMethod}
                 setUrl={setUrl}
                 headerRows={headerRows}
             />
