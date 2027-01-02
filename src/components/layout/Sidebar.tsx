@@ -20,7 +20,7 @@ export default function Sidebar() {
                         <Globe className="size-5" />
                     </span>
                     <span className="text-xl font-semibold tracking-[-0.5px] text-[#f1f3f8]">
-                        Request Lab
+                        RequestLab
                         <span className="text-[#7193ff]">.</span>
                     </span>
                     <span className="ml-auto rounded border border-[#39404e] px-1.5 py-0.5 text-[10px] tracking-wide text-[#a4adbc]">
